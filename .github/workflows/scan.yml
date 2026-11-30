@@ -1,45 +1,51 @@
 name: India EOD Swing Scanner
-
 on:
-  schedule:
-    - cron: "45 3 * * 1-5" # 09:15 IST, weekdays
-    - cron: "0 5 * * 1-5"  # 10:30 IST retry, weekdays
   workflow_dispatch:
-
+  schedule:
+    - cron: '45 3 * * 1-5' # 09:15 IST weekdays
+    - cron: '0 5 * * 1-5'  # 10:30 IST retry weekdays
 permissions:
   contents: write
-
 concurrency:
   group: india-eod-swing-scan
   cancel-in-progress: false
-
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
           cache: pip
           cache-dependency-path: requirements_swing_scanner.txt
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements_swing_scanner.txt
+        run: python -m pip install -r requirements_swing_scanner.txt
+      - name: Apply safe scanner repairs
+        run: python patch_scanner.py
+      - name: Syntax check
+        run: python -m py_compile India_EOD_Swing_Intelligence_FINAL.py
       - name: Run EOD scanner
-        env:
-          PYTHONUNBUFFERED: "1"
         run: python India_EOD_Swing_Intelligence_FINAL.py
-      - name: Commit generated reports
+      - name: Validate report before publishing
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json EOD_Swing_Report_LATEST.json
-          if git diff --cached --quiet; then
-            echo "No report changes to commit."
-          else
-            git commit -m "Update automated EOD swing scan"
-            git push
-          fi
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path('data.json').read_text())
+          assert p.get('scanned', 0) > 0, 'No valid histories; refusing to publish'
+          assert 'rows' in p and isinstance(p['rows'], list), 'Missing rows array'
+          assert len(p['rows']) > 0, 'No rows generated; refusing to overwrite dashboard report'
+          assert all(r.get('signal') in ('BUY','WAIT','SELL / EXIT') for r in p['rows']), 'Unexpected signal value'
+          print(f"VALID_REPORT: scanned={p['scanned']} rows={len(p['rows'])} BUY={sum(r['signal']=='BUY' for r in p['rows'])} WAIT={sum(r['signal']=='WAIT' for r in p['rows'])}")
+          PY
+      - name: Commit generated report only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data.json EOD_Swing_Report_LATEST.json India_EOD_Swing_Intelligence_FINAL.py index.html
+          git diff --cached --quiet || git commit -m 'Repair EOD swing scanner and refresh report'
+          git push
