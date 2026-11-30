@@ -171,6 +171,190 @@ def google_news(query,n=5): return []
 def screener_shareholding(sym): return {}
 
 
+# ================= QUALITY GATES + FREE CONTEXT FEEDS (added; Colab-style rules for 2-10 session swing) =================
+USE_NSE = os.getenv('USE_NSE', '1') == '1'   # set USE_NSE=0 to skip every NSE call
+CFG.update(max_risk_pct=6.0, min_base_rate=0.30, min_room_r=1.0, near_res_r=0.3, events_block_days=3)
+
+def base_rate(d, gain, H):
+    """Share of this stock's own past days where price touched +gain within the next H sessions."""
+    fut = d.High.astype(float).rolling(H).max().shift(-H)
+    m = (fut / d.Close.astype(float) - 1).dropna().tail(500)
+    return float((m >= gain).mean()) if len(m) >= 100 else None
+
+def swing_gates(x, s, pa, risk):
+    """Returns (fail_reasons, info). Ported idea from Colab lt_analyze: resistance room, supply-zone veto, risk cap, base-rate."""
+    e = float(s['entry']); atr = float(s['atr']); rk = float(risk); fails = []; src = []; in_supply = None
+    def add(v, k):
+        try:
+            v = float(v)
+            if np.isfinite(v) and v > e: src.append((v, k))
+        except Exception: pass
+    add(pa.get('nearest_resistance'), 'SwingHigh'); add(pa.get('next_resistance'), 'SwingHigh')
+    for w in pa.get('wick_liquidity') or []:
+        if str(w.get('kind', '')).upper().startswith('RESISTANCE'): add(w.get('level'), 'Wick')
+    zones = [(z, s.get('setup') != 'Breakout') for z in (pa.get('supply_zones') or [])]   # daily zone = the pivot a breakout is clearing, so no veto for Breakout
+    for tf in ('weekly_supply_demand', 'monthly_supply_demand'):
+        zones += [(z, True) for z in ((pa.get(tf) or {}).get('supply') or [])]
+    for z, veto in zones:
+        try:
+            lo, hi = float(z['low']), float(z['high'])
+            if lo <= e <= hi:
+                if veto: in_supply = (lo, hi)
+            elif lo > e: src.append((lo, 'Supply'))
+        except Exception: continue
+    src.sort(); clusters = []
+    for v, k in src:
+        if clusters and v - clusters[-1]['hi'] <= 0.5 * atr: clusters[-1]['hi'] = v; clusters[-1]['kinds'].add(k)
+        else: clusters.append({'lo': v, 'hi': v, 'kinds': {k}})
+    nearest = src[0][0] if src else None
+    room_any = (nearest - e) / rk if nearest else None
+    strong = [c for c in clusters if len(c['kinds']) >= 2 or 'Supply' in c['kinds']]
+    room_strong = (strong[0]['lo'] - e) / rk if strong else None
+    if in_supply: fails.append(f'Price supply zone me ({in_supply[0]:.2f}-{in_supply[1]:.2f})')
+    if room_any is not None and room_any < CFG['near_res_r']:
+        fails.append(f'Entry ke upar resistance ₹{nearest:.2f} sirf {room_any:.2f}R door')
+    elif room_strong is not None and room_strong < CFG['min_room_r']:
+        fails.append(f"T1 se pehle strong resistance ₹{strong[0]['lo']:.2f} sirf {room_strong:.2f}R door ({'+'.join(sorted(strong[0]['kinds']))})")
+    risk_pct = rk / e * 100
+    if risk_pct > CFG['max_risk_pct']: fails.append(f"Stop-loss {risk_pct:.1f}% door > {CFG['max_risk_pct']}% cap")
+    H = CFG['backtest_horizon']; gain = float(s['target']) / e - 1; p = base_rate(x, gain, H)
+    if p is not None and p < CFG['min_base_rate']:
+        fails.append(f"T1 (+{gain*100:.1f}%) {H} session me chhune ka base-rate sirf {p*100:.0f}% (chahiye {CFG['min_base_rate']*100:.0f}%)")
+    info = {'nearest_resistance': round(nearest, 2) if nearest else None, 'room_any_r': round(room_any, 2) if room_any is not None else None,
+            'nearest_strong_resistance': round(strong[0]['lo'], 2) if strong else None, 'room_strong_r': round(room_strong, 2) if room_strong is not None else None,
+            'in_supply_zone': bool(in_supply), 'risk_pct': round(risk_pct, 2), 'base_rate_t1': round(p, 2) if p is not None else None, 'base_rate_sessions': H}
+    return fails, info
+
+def yahoo_index(symbol, years=2):
+    """Index OHLC from Yahoo (e.g. ^NSEI). Returns empty DataFrame on failure."""
+    try:
+        import yfinance as yf
+        d = yf.download(symbol, period=f'{years}y', interval='1d', progress=False, auto_adjust=False, threads=False)
+        if isinstance(d.columns, pd.MultiIndex): d.columns = d.columns.get_level_values(0)
+        d = d[['Open', 'High', 'Low', 'Close', 'Volume']].apply(pd.to_numeric, errors='coerce').dropna(subset=['Open', 'High', 'Low', 'Close']).fillna(0)
+        d.index = pd.to_datetime(d.index)
+        if getattr(d.index, 'tz', None) is not None: d.index = d.index.tz_convert('Asia/Kolkata').tz_localize(None)
+        d.index = d.index.normalize(); d = d[~d.index.duplicated(keep='last')].sort_index()
+        n = now_ist()
+        if len(d) and d.index[-1].date() == n.date() and n.hour * 60 + n.minute < 16 * 60: d = d.iloc[:-1]
+        return d
+    except Exception:
+        return pd.DataFrame()
+
+WORLD = [('^NSEI', 'NIFTY 50'), ('^NSEBANK', 'BANK NIFTY'), ('^INDIAVIX', 'India VIX'), ('^GSPC', 'S&P 500'), ('^IXIC', 'Nasdaq'),
+         ('CL=F', 'Crude oil WTI'), ('BZ=F', 'Brent'), ('GC=F', 'Gold'), ('DX-Y.NYB', 'US Dollar index'), ('^TNX', 'US 10Y yield'), ('INR=X', 'USD/INR')]
+SECTORS = [('^CNXIT', 'IT'), ('^CNXAUTO', 'Auto'), ('^CNXPHARMA', 'Pharma'), ('^CNXMETAL', 'Metal'), ('^CNXENERGY', 'Energy'), ('^CNXFMCG', 'FMCG'), ('^CNXINFRA', 'Infra')]
+
+def _snapshot(pairs):
+    out = []
+    try: import yfinance as yf
+    except Exception: return out
+    for sym, name in pairs:
+        try:
+            d = yf.download(sym, period='10d', interval='1d', progress=False, auto_adjust=False, threads=False)
+            if isinstance(d.columns, pd.MultiIndex): d.columns = d.columns.get_level_values(0)
+            c = pd.to_numeric(d['Close'], errors='coerce').dropna()
+            if len(c) >= 2: out.append({'symbol': sym, 'name': name, 'close': round(float(c.iloc[-1]), 2), 'change_pct': round(float((c.iloc[-1] / c.iloc[-2] - 1) * 100), 2), 'date': str(pd.Timestamp(c.index[-1]).date())})
+        except Exception: continue
+    return out
+def world_snapshot(): return _snapshot(WORLD)
+def sector_snapshot(): return _snapshot(SECTORS)
+
+def google_news(query, n=5):
+    """Headlines only (title, link, source, time) from Google News RSS."""
+    if os.getenv('DEMO'): return []
+    try:
+        import xml.etree.ElementTree as ET
+        r = SESSION.get('https://news.google.com/rss/search', params={'q': query, 'hl': 'en-IN', 'gl': 'IN', 'ceid': 'IN:en'}, timeout=20); r.raise_for_status()
+        out = []
+        for it in ET.fromstring(r.content).iter('item'):
+            link = (it.findtext('link') or '').strip()
+            out.append({'title': (it.findtext('title') or '').strip(), 'link': link, 'url': link, 'source': (it.findtext('source') or '').strip(), 'published': (it.findtext('pubDate') or '').strip()})
+            if len(out) >= n: break
+        return out
+    except Exception:
+        return []
+
+def _nse_session():
+    s = requests.Session(); s.headers.update({**UA, 'Accept': 'application/json', 'Referer': 'https://www.nseindia.com/'}); return s
+
+def nse_fo_bhav(today=None):
+    """Free EOD F&O OI from NSE bhavcopy. Returns (date, {sym:{oi,oich,lot,pcr,fut_price_change_pct}}, status). Never raises."""
+    import io, zipfile
+    today = today or now_ist().date()
+    for k in range(9):
+        d = today - dt.timedelta(days=k)
+        if d.weekday() >= 5: continue
+        try:
+            r = SESSION.get(f'https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_{d:%Y%m%d}_F_0000.csv.zip', timeout=25)
+            if r.status_code != 200: continue
+            z = zipfile.ZipFile(io.BytesIO(r.content)); df = pd.read_csv(z.open(z.namelist()[0]))
+            df.columns = [c.strip() for c in df.columns]; df['XpryDt'] = pd.to_datetime(df['XpryDt']); res = {}
+            for sym, g in df[df.FinInstrmTp == 'STF'].groupby('TckrSymb'):
+                x = g.sort_values('XpryDt').iloc[0]; base = x.OpnIntrst - x.ChngInOpnIntrst
+                pc = x.get('PrvsClsPric'); cl = x.get('ClsPric')
+                res[sym] = {'oi': float(x.OpnIntrst), 'oich': float(x.ChngInOpnIntrst / base * 100) if base else None,
+                            'lot': int(x.NewBrdLotQty) if 'NewBrdLotQty' in g else None,
+                            'fut_price_change_pct': float((cl / pc - 1) * 100) if pc and cl else None}
+            for sym, g in df[df.FinInstrmTp == 'STO'].groupby('TckrSymb'):
+                g = g[g.XpryDt == g.XpryDt.min()]; pe = g[g.OptnTp == 'PE'].TtlTradgVol.sum(); ce = g[g.OptnTp == 'CE'].TtlTradgVol.sum()
+                if sym in res and ce: res[sym]['pcr'] = float(pe / ce)
+            return d, res, f'OK: NSE F&O bhavcopy {d.isoformat()}'
+        except Exception:
+            continue
+    return None, {}, 'OI unavailable: NSE bhavcopy not reachable from this runner (OI is optional for swing)'
+
+def fii_dii():
+    try:
+        s = _nse_session(); s.get('https://www.nseindia.com', timeout=15)
+        r = s.get('https://www.nseindia.com/api/fiidiiTradeReact', timeout=15)
+        return r.json() if r.status_code == 200 else None
+    except Exception:
+        return None
+
+def nse_extras(names, today):
+    """Results/board-meeting dates + corporate actions (next 30 days) + volume gainers. Never raises. -> (events{sym:[(date,text)]}, gainers set, checked set)"""
+    try:
+        s = _nse_session(); s.get('https://www.nseindia.com', timeout=15)
+    except Exception:
+        return {}, set(), set()
+    def get(path, **p):
+        try:
+            r = s.get('https://www.nseindia.com/api/' + path, params=p, timeout=20); return r.json() if r.status_code == 200 else None
+        except Exception: return None
+    vg = get('live-analysis-volume-gainers'); gain = {z.get('symbol') for z in (vg or {}).get('data', [])} if isinstance(vg, dict) else set()
+    ev, checked = {}, set()
+    for n in names:
+        L = []
+        for path, kd, kt in (('corporates-corporateActions', 'exDate', 'subject'), ('event-calendar', 'date', 'purpose')):
+            j = get(path, index='equities', symbol=n)
+            if isinstance(j, list):
+                checked.add(n)
+                for z in j:
+                    t = pd.to_datetime(z.get(kd), errors='coerce', dayfirst=True)
+                    if pd.notna(t) and 0 <= (t.date() - today).days <= 30: L.append((t.date(), str(z.get(kt) or z.get('bm_desc') or '')[:70]))
+        ev[n] = sorted(set(L)); time.sleep(0.4)
+    return ev, gain, checked
+
+def apply_event_gates(rows, ev, checked, today):
+    """Results within 3 days -> BLOCK; results inside the holding window -> warning; unchecked -> warning."""
+    for r in rows:
+        sym = r['symbol']; evs = ev.get(sym, []) if ev else []
+        r['events'] = [{'date': d.isoformat(), 'text': t} for d, t in evs]
+        r['events_status'] = 'OK' if sym in checked else 'NO DATA — NSE se results/corporate-action date check nahi hua'
+        res = [(d, t) for d, t in evs if 'result' in t.lower()]
+        near = [(d, t) for d, t in res if (d - today).days <= CFG['events_block_days']]
+        mid = [(d, t) for d, t in res if CFG['events_block_days'] < (d - today).days <= 14]
+        if r.get('signal') != 'BUY': continue
+        if near:
+            d, t = near[0]; r['signal'] = 'WAIT'; r['risk']['verdict'] = 'BLOCK'
+            r['risk']['reasons'].append(f'Results/board meeting {d:%d-%b} ({t}) — gap risk, naya entry mat lo'); r['reason'] = '; '.join(r['risk']['reasons'])
+        elif mid:
+            r['reason'] += f' | ⚠ Results {mid[0][0]:%d-%b} holding window ke andar — pehle exit ya size chhota rakho'
+        elif sym not in checked:
+            r['reason'] += ' | ⚠ NSE results-date check nahi ho paaya — broker/NSE par khud dekho'
+# ================= END QUALITY GATES + CONTEXT FEEDS =================
+
 def rsi(series,n=14):
     delta=series.diff(); gain=delta.clip(lower=0).ewm(alpha=1/n,adjust=False,min_periods=n).mean(); loss=(-delta.clip(upper=0)).ewm(alpha=1/n,adjust=False,min_periods=n).mean()
     rs=gain/loss.replace(0,np.nan); out=100-100/(1+rs); return out.mask((loss==0)&(gain>0),100).fillna(50)
@@ -504,7 +688,7 @@ def build_row(sym,d,fo,regime,benchmark=None):
     x=enrich(d); s=signal_at(x,len(x)-1)
     if s is None:return None
     patterns=pa_evidence(x); pa=price_action(x); pa.update(structure_overlay(x))
-    bt=backtest(x); quant=quant_metrics(x,benchmark)
+    bt=backtest(x); quant=quant_metrics(x,benchmark); gate_info={}
     if s['side']=='BUY':
         risk=s['entry']-s['sl']; rr=(s['target']-s['entry'])/risk if risk>0 else 0
         risk_budget=CFG['capital']*CFG['risk_fraction']; max_cap=CFG['capital']*CFG['max_position_fraction']
@@ -517,6 +701,9 @@ def build_row(sym,d,fo,regime,benchmark=None):
         if bt['n']<CFG['min_backtest_trades']:why.append(f"{CFG['backtest_horizon']}-session backtest sample {bt['n']} below {CFG['min_backtest_trades']}")
         if bt['avg_r'] is None or bt['avg_r']<=0:why.append('Backtest expectancy not positive / unavailable')
         if regime in ('BEARISH','SIDEWAYS'):why.append(f'NIFTY regime {regime}: long setup needs stronger confirmation')
+        try:
+            _gf,gate_info=swing_gates(x,s,pa,risk); why.extend(_gf)
+        except Exception as _e: why.append(f'Quality gates could not run ({type(_e).__name__})')
         signal='BUY' if not why else 'WAIT'
         risk_obj={'verdict':'PASS' if not why else 'BLOCK','reasons':why,'qty':qty,'rr':round(rr,2),'max_loss':max_loss,'capital_used':capital_used,'risk_budget':round(risk_budget,2)}
     else:
@@ -530,6 +717,7 @@ def build_row(sym,d,fo,regime,benchmark=None):
     for cat,side,desc in patterns:setup_results.append({'strategy':cat,'side':'BUY' if side=='BULL' else 'SELL','state':'PATTERN_CANDIDATE','reason':desc})
     score=55+(10 if s['setup']=='Breakout' else 7)+(8 if s['vol_x']>=1.5 else 0)+(6 if s['ema20']>s['ema50'] else 0)+(6 if bt['avg_r'] and bt['avg_r']>0 else 0)+(5 if oi_pattern=='LONG BUILDUP' else 0)+(3 if quant.get('alpha') and quant['alpha']>0 else 0)+(3 if quant.get('sortino') and quant['sortino']>0 else 0)-min(20,len(why)*5)
     row={'symbol':sym,'signal':signal,'setup':s['setup'],'entry':round(s['entry'],2),'sl':round(s['sl'],2) if s['sl'] else None,'target':round(s['target'],2) if s['target'] else None,'target1':round(s['target'],2) if s['target'] else None,'target2':round(s.get('target2'),2) if s.get('target2') else None,'rsi':round(s['rsi'],1),'vol_x':round(s['vol_x'],2),'backtest':bt,'replay':mc,'risk':risk_obj,'market_regime':regime,'score':int(max(0,min(100,score))),'confidence_score':int(max(0,min(100,score))),'score_type':'Technical confluence score; not a probability or guaranteed win rate','reason':'; '.join(why) if why else 'Daily EOD setup passed technical, risk and backtest gates; next-session trigger/price must be checked manually.','bar':s['bar'],'holding_sessions':CFG['holding_sessions'],'sector':SYMBOL_SECTOR.get(sym,'Others / Unclassified'),'quant':quant,'time_exit':f"Close after maximum {CFG['holding_sessions']} trading sessions if neither SL nor target hits",'oi':fo_row,'oi_pattern':oi_pattern,'strategy_results':setup_results,'pattern_candidates':patterns,'price_action':pa,'chart':None}
+    row['quality_gates']=gate_info
     return row
 
 def market_regime(nifty):
@@ -540,7 +728,7 @@ def market_regime(nifty):
     return 'SIDEWAYS'
 
 def source_links():
-    if DATA_SOURCE!='tejhq': return [{'name':'Yahoo Finance daily OHLCV','url':'https://finance.yahoo.com/','role':'Primary daily OHLCV source via yfinance; free, may be delayed; not exchange-licensed'}]
+    if DATA_SOURCE!='tejhq': return [{'name':'Yahoo Finance daily OHLCV','url':'https://finance.yahoo.com/','role':'Primary daily OHLCV source via yfinance; free, may be delayed; not exchange-licensed'},{'name':'NSE archives / website','url':'https://www.nseindia.com/','role':'F&O OI (bhavcopy), results dates, FII/DII — best effort, cloud runners are sometimes blocked'},{'name':'Google News RSS','url':'https://news.google.com/','role':'Headlines only'},{'name':'ForexFactory calendar JSON','url':'https://nfs.faireconomy.media/','role':'High-impact economic events'}]
     return [{'name':'TejHQ EOD OHLCV API','url':'https://docs.tejhq.dev/','role':'Primary daily OHLCV source; free tier; third-party data, not exchange-licensed'}]
 
 # =================== PRICE ACTION MODULES PORTED FROM INTELLIGENCE ENGINE v6.1.1 ===================
@@ -687,7 +875,16 @@ def main():
         if n%25==0: print(f'Fetched {n}/{len(symbols)} symbols; valid={len(histories)}; errors={len(errors)}')
     regime,breadth=breadth_regime(histories)
     # No F&O/OI source in free tier. OI is explicitly NO DATA and never fabricated.
-    fo={}; benchmark=None
+    fo={}; benchmark=None  # orig
+    nifty=yahoo_index('^NSEI')
+    if len(nifty)>=60:
+        _nr=market_regime(nifty)
+        if _nr!='UNKNOWN':
+            breadth['universe_breadth_regime']=regime; regime=_nr; benchmark=nifty
+            breadth['method']='NIFTY 50 EMA20/50 (Yahoo ^NSEI); universe breadth shown separately'
+    fo_asof=None; fo_msg='OI skipped (USE_NSE=0)'
+    if USE_NSE: fo_asof,fo,fo_msg=nse_fo_bhav()
+    fo_data=fo
     for sym,d in histories.items():
         try:
             row=build_row(sym,d,fo,regime,benchmark)
@@ -700,11 +897,23 @@ def main():
                 row['price_action_summary']={'weekly_supply_demand':pa.get('weekly_supply_demand'),'monthly_supply_demand':pa.get('monthly_supply_demand'),'weekly_fibonacci':pa.get('weekly_fibonacci'),'monthly_fibonacci':pa.get('monthly_fibonacci'),'fibonacci':pa.get('fibonacci'),'fibonacci_extensions':pa.get('fibonacci_extensions'),'elliott_candidate':pa.get('elliott_candidate'),'gann_levels':pa.get('gann_levels'),'harmonic_candidate':pa.get('harmonic_candidate'),'chart_patterns':pa.get('chart_patterns')}
                 rows.append(row)
         except Exception as e: errors.append({'symbol':sym,'error':f'analysis {type(e).__name__}: {str(e)[:160]}'})
+    today_ist=now_ist().date(); ev_map={}; checked=set(); ctx_gainers=[]
+    if USE_NSE and rows:
+        try:
+            ev_map,_g,checked=nse_extras([r['symbol'] for r in rows[:60]],today_ist); ctx_gainers=sorted(_g)[:30]
+        except Exception as _e: errors.append({'symbol':'*','error':f'NSE events {type(_e).__name__}'})
+    apply_event_gates(rows,ev_map,checked,today_ist)
+    ctx_fii=fii_dii() if USE_NSE else None
+    ctx_econ=economic_events(); ctx_news=google_news('India stock market Nifty Sensex',6); ctx_snews={}
+    for _r in [r for r in rows if r['signal'] in ('BUY','WAIT')][:12]: ctx_snews[_r['symbol']]=google_news(f"{_r['symbol']} share NSE",3)
+    ctx_corp={k:[f"{d:%d-%b} {t}" for d,t in v] for k,v in ev_map.items() if v}
+    world=world_snapshot(); idx_rows=[w for w in world if w['symbol'] in ('^NSEI','^NSEBANK','^INDIAVIX')]; sectors=sector_snapshot()
+    if os.getenv('PUBLISH_CONTEXT','1')!='1': ctx_fii=None; ctx_econ=[]; ctx_corp={}; ctx_news=[]; ctx_snews={}; ctx_gainers=[]  # safety valve if dashboard cannot render these
     rows.sort(key=lambda r:(r['signal']!='BUY',-r['score']))
     for _r in rows[CFG['chart_rows']:]: _r['chart']=[]  # keep JSON small: candles only for top rows
     asof=max([str(pd.Timestamp(d.index[-1]).date()) for d in histories.values()] or ['—'])
     updated=now_ist().strftime('%d %b %Y, %H:%M IST')
-    payload={'updated':updated,'scan_asof':asof,'scanned':len(histories),'universe_count':len(symbols),'universe_source':f'Static curated NSE cash universe ({len(symbols)} symbols); not claimed as current F&O universe','data_source':('TejHQ free/keyless EOD OHLCV API; no Dhan, no Yahoo, no NSE scraping' if DATA_SOURCE=='tejhq' else 'Yahoo Finance daily EOD OHLCV (yfinance); no Dhan, no NSE scraping'),'chart_data_source':('Raw OHLCV candles withheld from public JSON under provider data-use restrictions; derived chart levels and pattern analysis retained' if DATA_SOURCE=='tejhq' else 'Yahoo Finance daily candles for top setup stocks'),'chart_history_count':sum(1 for _r in rows if _r.get('chart')),'chart_history_status':('NOT PUBLISHED — raw OHLCV is not redistributed in public repository' if DATA_SOURCE=='tejhq' else 'PUBLISHED — Yahoo daily candles for top setups'),'price_action_version':'v2.0-weekly-monthly-supply-demand-fib-elliott-gann-harmonic','market_regime':regime,'market_breadth':breadth,'demo':False,'config':CFG,'rows':rows,'errors':errors,'fo_bhavcopy_asof':None,'fo_bhavcopy_status':'NO DATA — free EOD tier has no OI','fo_bhavcopy_error':'OI/PCR/Futures positioning not provided by selected free data source','mwpl_pct':{},'nse_volume_gainers':[],'fii_dii':None,'economic_events':[],'corporate_events':{},'shareholding':{},'macro_news':[],'stock_news':{},'market_context':[],'sources':source_links(),'runtime_seconds':round(time.time()-start,1),'data_policy':('Derived signals and levels only; raw OHLCV candles are not published to public dashboard. Verify TejHQ terms and data freshness before live decisions.' if DATA_SOURCE=='tejhq' else 'Yahoo Finance data is free and may be delayed or wrong; verify prices in your broker before any decision.')}
+    payload={'updated':updated,'scan_asof':asof,'scanned':len(histories),'universe_count':len(symbols),'universe_source':f'Static curated NSE cash universe ({len(symbols)} symbols); not claimed as current F&O universe','data_source':('TejHQ free/keyless EOD OHLCV API; no Dhan, no Yahoo, no NSE scraping' if DATA_SOURCE=='tejhq' else 'Yahoo Finance daily EOD OHLCV (yfinance); no Dhan, no NSE scraping'),'chart_data_source':('Raw OHLCV candles withheld from public JSON under provider data-use restrictions; derived chart levels and pattern analysis retained' if DATA_SOURCE=='tejhq' else 'Yahoo Finance daily candles for top setup stocks'),'chart_history_count':sum(1 for _r in rows if _r.get('chart')),'chart_history_status':('NOT PUBLISHED — raw OHLCV is not redistributed in public repository' if DATA_SOURCE=='tejhq' else 'PUBLISHED — Yahoo daily candles for top setups'),'price_action_version':'v2.0-weekly-monthly-supply-demand-fib-elliott-gann-harmonic','market_regime':regime,'market_breadth':breadth,'demo':False,'config':CFG,'rows':rows,'errors':errors,'fo_bhavcopy_asof':(fo_asof.isoformat() if fo_asof else None),'fo_bhavcopy_status':(fo_msg if fo_data else 'NO DATA — NSE bhavcopy not reachable (OI optional for swing)'),'fo_bhavcopy_error':(None if fo_data else fo_msg),'mwpl_pct':{},'nse_volume_gainers':ctx_gainers,'fii_dii':ctx_fii,'economic_events':ctx_econ,'corporate_events':ctx_corp,'shareholding':{},'macro_news':ctx_news,'stock_news':ctx_snews,'market_context':[],'market_indices':idx_rows,'world_snapshot':world,'sector_indices':sectors,'sources':source_links(),'runtime_seconds':round(time.time()-start,1),'data_policy':('Derived signals and levels only; raw OHLCV candles are not published to public dashboard. Verify TejHQ terms and data freshness before live decisions.' if DATA_SOURCE=='tejhq' else 'Yahoo Finance data is free and may be delayed or wrong; verify prices in your broker before any decision.')}
     Path('data.json').write_text(json.dumps(payload,indent=2,default=str,ensure_ascii=False),encoding='utf-8')
     Path('EOD_Swing_Report_LATEST.json').write_text(json.dumps(payload,indent=2,default=str,ensure_ascii=False),encoding='utf-8')
     print(f"EOD scan complete: {len(histories)}/{len(symbols)} valid histories; {len(rows)} setups; breadth regime={regime}; OI=NO DATA; runtime={payload['runtime_seconds']}s")
