@@ -1,5 +1,5 @@
 {
-  "updated": "30 Nov 2026, 12:07 IST",
+  "updated": "30 Nov 2026, 12:39 IST",
   "scan_asof": "2026-11-27",
   "scanned": 150,
   "universe_count": 152,
@@ -8272,6 +8272,6 @@
       "role": "Primary daily OHLCV source; free tier; third-party data, not exchange-licensed"
     }
   ],
-  "runtime_seconds": 395.5,
+  "runtime_seconds": 409.5,
   "data_policy": "Derived signals and levels only; raw OHLCV candles are not published to public dashboard. Verify TejHQ terms and data freshness before live decisions."
 }
