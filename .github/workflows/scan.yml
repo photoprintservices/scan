@@ -27,13 +27,15 @@ jobs:
       - name: Run EOD scanner
         run: python India_EOD_Swing_Intelligence_FINAL.py
       - name: Validate generated JSON
-        run: python - <<'PY'
+        run: |
+          python - <<'PY'
           import json
-          for f in ('data.json','EOD_Swing_Report_LATEST.json'):
-              with open(f,encoding='utf-8') as h: d=json.load(h)
-              assert isinstance(d.get('rows'),list), f'{f}: rows missing'
-              assert d.get('universe_count',0)>0, f'{f}: empty universe'
-              assert d.get('scanned',0)>0, f'{f}: zero valid histories; refusing to publish'
+          for f in ('data.json', 'EOD_Swing_Report_LATEST.json'):
+              with open(f, encoding='utf-8') as h:
+                  d = json.load(h)
+              assert isinstance(d.get('rows'), list), f'{f}: rows missing'
+              assert d.get('universe_count', 0) > 0, f'{f}: empty universe'
+              assert d.get('scanned', 0) > 0, f'{f}: zero valid histories; refusing to publish'
           print('JSON validation passed')
           PY
       - name: Commit report files
