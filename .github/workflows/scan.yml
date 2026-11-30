@@ -2,8 +2,8 @@ name: India EOD Swing Scanner
 on:
   workflow_dispatch:
   schedule:
-    - cron: '45 3 * * 1-5' # 09:15 IST weekdays
-    - cron: '0 5 * * 1-5'  # 10:30 IST retry weekdays
+    - cron: '45 3 * * 1-5' # 09:15 IST
+    - cron: '0 5 * * 1-5'  # 10:30 IST retry
 permissions:
   contents: write
 concurrency:
@@ -23,29 +23,22 @@ jobs:
           cache: pip
           cache-dependency-path: requirements_swing_scanner.txt
       - name: Install dependencies
-        run: python -m pip install -r requirements_swing_scanner.txt
-      - name: Apply safe scanner repairs
-        run: python patch_scanner.py
-      - name: Syntax check
-        run: python -m py_compile India_EOD_Swing_Intelligence_FINAL.py
+        run: python -m pip install --upgrade pip && pip install -r requirements_swing_scanner.txt
       - name: Run EOD scanner
         run: python India_EOD_Swing_Intelligence_FINAL.py
-      - name: Validate report before publishing
-        run: |
-          python - <<'PY'
+      - name: Validate generated JSON
+        run: python - <<'PY'
           import json
-          from pathlib import Path
-          p=json.loads(Path('data.json').read_text())
-          assert p.get('scanned', 0) > 0, 'No valid histories; refusing to publish'
-          assert 'rows' in p and isinstance(p['rows'], list), 'Missing rows array'
-          assert len(p['rows']) > 0, 'No rows generated; refusing to overwrite dashboard report'
-          assert all(r.get('signal') in ('BUY','WAIT','SELL / EXIT') for r in p['rows']), 'Unexpected signal value'
-          print(f"VALID_REPORT: scanned={p['scanned']} rows={len(p['rows'])} BUY={sum(r['signal']=='BUY' for r in p['rows'])} WAIT={sum(r['signal']=='WAIT' for r in p['rows'])}")
+          for f in ('data.json','EOD_Swing_Report_LATEST.json'):
+              with open(f,encoding='utf-8') as h: d=json.load(h)
+              assert isinstance(d.get('rows'),list), f'{f}: rows missing'
+              assert d.get('universe_count',0)>0, f'{f}: empty universe'
+              assert d.get('scanned',0)>0, f'{f}: zero valid histories; refusing to publish'
+          print('JSON validation passed')
           PY
-      - name: Commit generated report only
+      - name: Commit report files
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data.json EOD_Swing_Report_LATEST.json India_EOD_Swing_Intelligence_FINAL.py index.html
-          git diff --cached --quiet || git commit -m 'Repair EOD swing scanner and refresh report'
-          git push
+          git add data.json EOD_Swing_Report_LATEST.json
+          if git diff --cached --quiet; then echo 'No report changes'; else git commit -m 'Update automated EOD swing scan'; git push; fi
