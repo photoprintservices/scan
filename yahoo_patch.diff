@@ -1,0 +1,114 @@
+--- orig.py	2026-11-30 07:20:14.705577440 +0000
++++ India_EOD_Swing_Intelligence_FINAL.py	2026-11-30 07:20:14.855848577 +0000
+@@ -103,9 +103,36 @@
+             if attempt<2: time.sleep(3*(attempt+1))
+     raise RuntimeError(last_error)
+ 
++DATA_SOURCE = os.getenv('DATA_SOURCE', 'yahoo').lower()  # 'yahoo' (default) or 'tejhq'
++
++def yahoo_history(symbol, years=2):
++    """Daily NSE OHLCV from Yahoo Finance (yfinance). Drops today's unfinished bar. Raises on failure."""
++    import yfinance as yf
++    last_error = 'unknown error'
++    for attempt in range(3):
++        try:
++            d = yf.download(f'{symbol}.NS', period=f'{years}y', interval='1d', progress=False, auto_adjust=False, threads=False)
++            if isinstance(d.columns, pd.MultiIndex): d.columns = d.columns.get_level_values(0)
++            d = d[['Open','High','Low','Close','Volume']].apply(pd.to_numeric, errors='coerce').dropna()
++            d.index = pd.to_datetime(d.index)
++            if getattr(d.index, 'tz', None) is not None: d.index = d.index.tz_convert('Asia/Kolkata').tz_localize(None)
++            d.index = d.index.normalize()
++            d = d[~d.index.duplicated(keep='last')].sort_index()
++            d = d[(d[['Open','High','Low','Close']] > 0).all(axis=1) & (d.Volume >= 0)]
++            n = now_ist()
++            if len(d) and d.index[-1].date() == n.date() and n.hour*60 + n.minute < 16*60: d = d.iloc[:-1]
++            if len(d) < 80: last_error = f'Insufficient valid history: {len(d)} rows'; time.sleep(3*(attempt+1)); continue
++            return d[['Open','High','Low','Close','Volume']]
++        except Exception as e:
++            last_error = f'{type(e).__name__}: {str(e)[:160]}'; time.sleep(3*(attempt+1))
++    raise RuntimeError(last_error)
++
++def eod_history(symbol, years=2):
++    return tejhq_history(symbol, years=years) if DATA_SOURCE == 'tejhq' else yahoo_history(symbol, years=years)
++
+ def yf_history(symbol, period='2y'):
+     # Compatibility wrapper used by the inherited analysis module.
+-    return tejhq_history(symbol, years=2)
++    return eod_history(symbol, years=2)  # orig: tejhq_history(symbol, years=2)
+ 
+ def yf_index(symbol,period='1y'):
+     # Index OHLCV is intentionally not inferred from constituent stocks.
+@@ -485,9 +512,9 @@
+         max_loss=round(qty*risk,2); capital_used=round(qty*s['entry'],2)
+         mc=monte_carlo(x,s['entry'],s['sl'],s['target'])
+         why=[]
+-        if rr<CFG['min_rr']:why.append('R:R below minimum')
++        if rr<CFG['min_rr']-1e-9:why.append('R:R below minimum')  # orig: if rr<CFG['min_rr']  (float error gave false BLOCK)
+         if qty<1:why.append('Position size is below one share at the configured ₹500 risk budget / capital cap')
+-        if bt['n']<CFG['min_backtest_trades']:why.append(f"3-session backtest sample {bt['n']} below {CFG['min_backtest_trades']}")
++        if bt['n']<CFG['min_backtest_trades']:why.append(f"{CFG['backtest_horizon']}-session backtest sample {bt['n']} below {CFG['min_backtest_trades']}")
+         if bt['avg_r'] is None or bt['avg_r']<=0:why.append('Backtest expectancy not positive / unavailable')
+         if regime in ('BEARISH','SIDEWAYS'):why.append(f'NIFTY regime {regime}: long setup needs stronger confirmation')
+         signal='BUY' if not why else 'WAIT'
+@@ -513,6 +540,7 @@
+     return 'SIDEWAYS'
+ 
+ def source_links():
++    if DATA_SOURCE!='tejhq': return [{'name':'Yahoo Finance daily OHLCV','url':'https://finance.yahoo.com/','role':'Primary daily OHLCV source via yfinance; free, may be delayed; not exchange-licensed'}]
+     return [{'name':'TejHQ EOD OHLCV API','url':'https://docs.tejhq.dev/','role':'Primary daily OHLCV source; free tier; third-party data, not exchange-licensed'}]
+ 
+ # =================== PRICE ACTION MODULES PORTED FROM INTELLIGENCE ENGINE v6.1.1 ===================
+@@ -649,7 +677,7 @@
+     # TejHQ free tier allows 5 requests / 10 seconds; sequential pacing avoids bursts.
+     for n,sym in enumerate(symbols,1):
+         try:
+-            d=tejhq_history(sym,years=2)
++            d=eod_history(sym,years=2)  # orig: d=tejhq_history(sym,years=2)
+             if d is None or len(d)<80: raise RuntimeError('Less than 80 valid daily OHLCV bars')
+             latest=pd.Timestamp(d.index[-1]).date(); age=(now_ist().date()-latest).days
+             if age>7: raise RuntimeError(f'STALE EOD data: last bar {latest}, {age} calendar days old')
+@@ -664,18 +692,19 @@
+         try:
+             row=build_row(sym,d,fo,regime,benchmark)
+             if row:
+-                row['data_source']='TejHQ free EOD OHLCV'; row['data_asof']=str(pd.Timestamp(d.index[-1]).date())
++                row['data_source']=('TejHQ free EOD OHLCV' if DATA_SOURCE=='tejhq' else 'Yahoo Finance daily EOD'); row['data_asof']=str(pd.Timestamp(d.index[-1]).date())
+                 row['data_age_calendar_days']=(now_ist().date()-pd.Timestamp(d.index[-1]).date()).days
+                 row['oi_status']='NO DATA'; row['oi']='NO DATA'; row['oi_pattern']='NO DATA — not used as a mandatory cash-stock filter'
+-                row['chart']=[]  # Raw OHLCV candles are not embedded in the public GitHub Pages JSON; derived price-action levels remain available.
++                row['chart']=([] if DATA_SOURCE=='tejhq' else chart_payload(d))  # orig: row['chart']=[]  # Raw OHLCV candles are not embedded in the public GitHub Pages JSON; derived price-action levels remain available.
+                 pa=row.get('price_action') or {}
+                 row['price_action_summary']={'weekly_supply_demand':pa.get('weekly_supply_demand'),'monthly_supply_demand':pa.get('monthly_supply_demand'),'weekly_fibonacci':pa.get('weekly_fibonacci'),'monthly_fibonacci':pa.get('monthly_fibonacci'),'fibonacci':pa.get('fibonacci'),'fibonacci_extensions':pa.get('fibonacci_extensions'),'elliott_candidate':pa.get('elliott_candidate'),'gann_levels':pa.get('gann_levels'),'harmonic_candidate':pa.get('harmonic_candidate'),'chart_patterns':pa.get('chart_patterns')}
+                 rows.append(row)
+         except Exception as e: errors.append({'symbol':sym,'error':f'analysis {type(e).__name__}: {str(e)[:160]}'})
+     rows.sort(key=lambda r:(r['signal']!='BUY',-r['score']))
++    for _r in rows[CFG['chart_rows']:]: _r['chart']=[]  # keep JSON small: candles only for top rows
+     asof=max([str(pd.Timestamp(d.index[-1]).date()) for d in histories.values()] or ['—'])
+     updated=now_ist().strftime('%d %b %Y, %H:%M IST')
+-    payload={'updated':updated,'scan_asof':asof,'scanned':len(histories),'universe_count':len(symbols),'universe_source':f'Static curated NSE cash universe ({len(symbols)} symbols); not claimed as current F&O universe','data_source':'TejHQ free/keyless EOD OHLCV API; no Dhan, no Yahoo, no NSE scraping','chart_data_source':'Raw OHLCV candles withheld from public JSON under provider data-use restrictions; derived chart levels and pattern analysis retained','chart_history_count':0,'chart_history_status':'NOT PUBLISHED — raw OHLCV is not redistributed in public repository','price_action_version':'v2.0-weekly-monthly-supply-demand-fib-elliott-gann-harmonic','market_regime':regime,'market_breadth':breadth,'demo':False,'config':CFG,'rows':rows,'errors':errors,'fo_bhavcopy_asof':None,'fo_bhavcopy_status':'NO DATA — free EOD tier has no OI','fo_bhavcopy_error':'OI/PCR/Futures positioning not provided by selected free data source','mwpl_pct':{},'nse_volume_gainers':[],'fii_dii':None,'economic_events':[],'corporate_events':{},'shareholding':{},'macro_news':[],'stock_news':{},'market_context':[],'sources':source_links(),'runtime_seconds':round(time.time()-start,1),'data_policy':'Derived signals and levels only; raw OHLCV candles are not published to public dashboard. Verify TejHQ terms and data freshness before live decisions.'}
++    payload={'updated':updated,'scan_asof':asof,'scanned':len(histories),'universe_count':len(symbols),'universe_source':f'Static curated NSE cash universe ({len(symbols)} symbols); not claimed as current F&O universe','data_source':('TejHQ free/keyless EOD OHLCV API; no Dhan, no Yahoo, no NSE scraping' if DATA_SOURCE=='tejhq' else 'Yahoo Finance daily EOD OHLCV (yfinance); no Dhan, no NSE scraping'),'chart_data_source':('Raw OHLCV candles withheld from public JSON under provider data-use restrictions; derived chart levels and pattern analysis retained' if DATA_SOURCE=='tejhq' else 'Yahoo Finance daily candles for top setup stocks'),'chart_history_count':sum(1 for _r in rows if _r.get('chart')),'chart_history_status':('NOT PUBLISHED — raw OHLCV is not redistributed in public repository' if DATA_SOURCE=='tejhq' else 'PUBLISHED — Yahoo daily candles for top setups'),'price_action_version':'v2.0-weekly-monthly-supply-demand-fib-elliott-gann-harmonic','market_regime':regime,'market_breadth':breadth,'demo':False,'config':CFG,'rows':rows,'errors':errors,'fo_bhavcopy_asof':None,'fo_bhavcopy_status':'NO DATA — free EOD tier has no OI','fo_bhavcopy_error':'OI/PCR/Futures positioning not provided by selected free data source','mwpl_pct':{},'nse_volume_gainers':[],'fii_dii':None,'economic_events':[],'corporate_events':{},'shareholding':{},'macro_news':[],'stock_news':{},'market_context':[],'sources':source_links(),'runtime_seconds':round(time.time()-start,1),'data_policy':('Derived signals and levels only; raw OHLCV candles are not published to public dashboard. Verify TejHQ terms and data freshness before live decisions.' if DATA_SOURCE=='tejhq' else 'Yahoo Finance data is free and may be delayed or wrong; verify prices in your broker before any decision.')}
+     Path('data.json').write_text(json.dumps(payload,indent=2,default=str,ensure_ascii=False),encoding='utf-8')
+     Path('EOD_Swing_Report_LATEST.json').write_text(json.dumps(payload,indent=2,default=str,ensure_ascii=False),encoding='utf-8')
+     print(f"EOD scan complete: {len(histories)}/{len(symbols)} valid histories; {len(rows)} setups; breadth regime={regime}; OI=NO DATA; runtime={payload['runtime_seconds']}s")
+--- scan_orig.yml	2026-11-30 07:20:14.810632192 +0000
++++ scan.yml	2026-11-30 07:20:14.855913685 +0000
+@@ -2,8 +2,11 @@
+ on:
+   workflow_dispatch:
+   schedule:
+-    - cron: '45 3 * * 1-5' # 09:15 IST
+-    - cron: '0 5 * * 1-5'  # 10:30 IST retry
++    # - cron: '45 3 * * 1-5' # 09:15 IST (orig)
++    # - cron: '0 5 * * 1-5'  # 10:30 IST retry (orig)
++    - cron: '23 3 * * 1-5'  # 08:53 IST
++    - cron: '37 4 * * 1-5'  # 10:07 IST retry
++    - cron: '47 11 * * 1-5' # 17:17 IST after close
+ permissions:
+   contents: write
+ concurrency:
+@@ -43,4 +46,4 @@
+           git config user.name 'github-actions[bot]'
+           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+           git add data.json EOD_Swing_Report_LATEST.json
+-          if git diff --cached --quiet; then echo 'No report changes'; else git commit -m 'Update automated EOD swing scan'; git push; fi
++          if git diff --cached --quiet; then echo 'No report changes'; else git commit -m 'Update automated EOD swing scan'; git pull --rebase origin main; git push; fi
