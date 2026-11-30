@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # India EOD Swing Intelligence Engine — TejHQ free EOD, Dhan-free
-# Daily OHLCV, 1–3 session holding, breakout + pullback, research-only.
+# Daily OHLCV, 2–10 session swing horizon, full price-action analysis, research-only.
 import os, re, io, json, time, zipfile, datetime as dt, warnings, xml.etree.ElementTree as ET
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -13,13 +13,13 @@ warnings.filterwarnings('ignore')
 IST = ZoneInfo('Asia/Kolkata')
 UA = {'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36'}
 CFG = {
-    'engine':'India EOD Swing Intelligence', 'version':'2.0.1', 'timeframe':'1D EOD',
+    'engine':'India EOD Swing Intelligence', 'version':'2.0.0', 'timeframe':'1D EOD',
     'holding_sessions':10, 'holding_min_sessions':2, 'capital':100000,
     'risk_fraction':0.005, 'max_position_fraction':0.25, 'min_rr':1.8,
     'volume_multiple':1.5, 'breakout_lookback':20, 'ema_fast':20, 'ema_slow':50,
     'atr_period':14, 'rsi_period':14, 'backtest_horizon':10, 'min_backtest_trades':10,
-    'cost_pct_round_trip':0.20, 'monte_carlo_paths':1000, 'chart_rows':0,
-    'chart_bars':0, 'universe':'152-stock curated NSE cash universe; static snapshot'
+    'cost_pct_round_trip':0.20, 'monte_carlo_paths':1000, 'chart_rows':50,
+    'chart_bars':520, 'universe':'152-stock curated NSE cash universe; static snapshot'
 }
 CURATED = '''TCS INFY WIPRO HCLTECH TECHM HDFCBANK ICICIBANK SBIN KOTAKBANK AXISBANK INDUSINDBK BAJFINANCE BAJAJFINSV SHRIRAMFIN SBILIFE HDFCLIFE MARUTI M&M EICHERMOT HEROMOTOCO ITC HINDUNILVR NESTLEIND BRITANNIA TATACONSUM JSWSTEEL TATASTEEL HINDALCO SUNPHARMA CIPLA DRREDDY APOLLOHOSP RELIANCE ONGC BPCL NTPC POWERGRID COALINDIA LT ADANIPORTS ULTRACEMCO GRASIM BEL ADANIENT BHARTIARTL TITAN ASIANPAINT TRENT FEDERALBNK IDFCFIRSTB AUBANK BANDHANBNK RBLBANK YESBANK CHOLAFIN MUTHOOTFIN MANAPPURAM PFC RECLTD LICHSGFIN SBICARD ICICIGI ICICIPRULI HDFCAMC LICI BSE CDSL JIOFIN POLICYBZR IRFC LTIM PERSISTENT COFORGE MPHASIS OFSS KPITTECH TATAELXSI BAJAJ-AUTO TVSMOTOR ASHOKLEY BHARATFORG BOSCHLTD MOTHERSON BALKRISIND TIINDIA UNOMINDA DABUR GODREJCP MARICO COLPAL UNITDSPR VBL VEDL NMDC SAIL JINDALSTEL NATIONALUM HINDCOPPER APLAPOLLO DIVISLAB LUPIN AUROPHARMA TORNTPHARM ZYDUSLIFE ALKEM MANKIND BIOCON MAXHEALTH FORTIS GLENMARK LAURUSLABS IOC GAIL TATAPOWER ADANIGREEN ADANIPOWER PETRONET OIL HINDPETRO NHPC JSWENERGY SIEMENS ABB HAL BHEL CGPOWER POLYCAB HAVELLS KEI CUMMINSIND RVNL CONCOR DIXON ETERNAL DMART INDIGO PIDILITIND NAUKRI SRF UPL BANKBARODA PNB CANBK UNIONBANK BANKINDIA INDIANB DLF GODREJPROP LODHA OBEROIRLTY PRESTIGE PHOENIXLTD'''.split()
 WORLD = [('^GSPC','S&P 500'),('^IXIC','Nasdaq'),('^DJI','Dow'),('^N225','Nikkei'),('^HSI','Hang Seng'),('^FTSE','FTSE'),('^GDAXI','DAX')]
@@ -475,27 +475,8 @@ def quant_metrics(d,benchmark):
 
 def build_row(sym,d,fo,regime,benchmark=None):
     x=enrich(d); s=signal_at(x,len(x)-1)
+    if s is None:return None
     patterns=pa_evidence(x); pa=price_action(x); pa.update(structure_overlay(x))
-    if s is None:
-        # Keep the stock visible as WAIT, with a clear reason; never fabricate an entry.
-        last=x.iloc[-1]
-        return {
-            'symbol':sym,'signal':'WAIT','setup':'No qualifying EOD trigger',
-            'entry':None,'sl':None,'target':None,'target1':None,'target2':None,
-            'rsi':round(float(last.rsi),1) if pd.notna(last.rsi) else None,
-            'vol_x':round(float(last.vol_x),2) if pd.notna(last.vol_x) else None,
-            'backtest':{'n':0,'win':None,'avg_r':None,'net_r':0,'entry_model':'NEXT_SESSION_OPEN'},
-            'replay':{'target':None,'stop':None,'open':None},
-            'risk':{'verdict':'WAIT','reasons':['No qualifying breakout/pullback/breakdown trigger on latest completed daily candle'],'qty':0,'rr':None,'max_loss':0,'capital_used':0},
-            'market_regime':regime,'score':0,'confidence_score':0,
-            'score_type':'Technical confluence score; not a probability',
-            'reason':'No qualifying breakout/pullback trigger on the latest completed daily candle; wait for a valid setup.',
-            'bar':str(pd.Timestamp(x.index[-1]).date()),'holding_sessions':CFG['holding_sessions'],
-            'sector':SYMBOL_SECTOR.get(sym,'Others / Unclassified'),'quant':quant_metrics(x,benchmark),
-            'time_exit':f"Close after maximum {CFG['holding_sessions']} trading sessions if neither SL nor target hits",
-            'oi':None,'oi_pattern':'NO DATA','oi_status':'NO DATA',
-            'strategy_results':[],'pattern_candidates':patterns,'price_action':pa,'chart':None
-        }
     bt=backtest(x); quant=quant_metrics(x,benchmark)
     if s['side']=='BUY':
         risk=s['entry']-s['sl']; rr=(s['target']-s['entry'])/risk if risk>0 else 0
@@ -686,7 +667,7 @@ def main():
                 row['data_source']='TejHQ free EOD OHLCV'; row['data_asof']=str(pd.Timestamp(d.index[-1]).date())
                 row['data_age_calendar_days']=(now_ist().date()-pd.Timestamp(d.index[-1]).date()).days
                 row['oi_status']='NO DATA'; row['oi']='NO DATA'; row['oi_pattern']='NO DATA — not used as a mandatory cash-stock filter'
-                row['chart']=[]  # Do not republish raw OHLCV candles on public GitHub Pages.
+                row['chart']=[]  # Raw OHLCV candles are not embedded in the public GitHub Pages JSON; derived price-action levels remain available.
                 pa=row.get('price_action') or {}
                 row['price_action_summary']={'weekly_supply_demand':pa.get('weekly_supply_demand'),'monthly_supply_demand':pa.get('monthly_supply_demand'),'weekly_fibonacci':pa.get('weekly_fibonacci'),'monthly_fibonacci':pa.get('monthly_fibonacci'),'fibonacci':pa.get('fibonacci'),'fibonacci_extensions':pa.get('fibonacci_extensions'),'elliott_candidate':pa.get('elliott_candidate'),'gann_levels':pa.get('gann_levels'),'harmonic_candidate':pa.get('harmonic_candidate'),'chart_patterns':pa.get('chart_patterns')}
                 rows.append(row)
@@ -694,7 +675,7 @@ def main():
     rows.sort(key=lambda r:(r['signal']!='BUY',-r['score']))
     asof=max([str(pd.Timestamp(d.index[-1]).date()) for d in histories.values()] or ['—'])
     updated=now_ist().strftime('%d %b %Y, %H:%M IST')
-    payload={'updated':updated,'scan_asof':asof,'scanned':len(histories),'universe_count':len(symbols),'universe_source':f'Static curated NSE cash universe ({len(symbols)} symbols); not claimed as current F&O universe','data_source':'TejHQ free/keyless EOD OHLCV API; no Dhan, no Yahoo, no NSE scraping','chart_data_source':'Raw OHLCV candles not published; derived analytics only','chart_history_count':0,'price_action_version':'v2.0.1-weekly-monthly-supply-demand-fib-elliott-gann-harmonic','market_regime':regime,'market_breadth':breadth,'demo':False,'config':CFG,'rows':rows,'errors':errors,'fo_bhavcopy_asof':None,'fo_bhavcopy_status':'NO DATA — free EOD tier has no OI','fo_bhavcopy_error':'OI/PCR/Futures positioning not provided by selected free data source','mwpl_pct':{},'nse_volume_gainers':[],'fii_dii':None,'economic_events':[],'corporate_events':{},'shareholding':{},'macro_news':[],'stock_news':{},'market_context':[],'sources':source_links(),'runtime_seconds':round(time.time()-start,1),'data_policy':'Derived signals and levels only; raw OHLCV candles are not published to public dashboard. Verify TejHQ terms and data freshness before live decisions.'}
+    payload={'updated':updated,'scan_asof':asof,'scanned':len(histories),'universe_count':len(symbols),'universe_source':f'Static curated NSE cash universe ({len(symbols)} symbols); not claimed as current F&O universe','data_source':'TejHQ free/keyless EOD OHLCV API; no Dhan, no Yahoo, no NSE scraping','chart_data_source':'Raw OHLCV candles withheld from public JSON under provider data-use restrictions; derived chart levels and pattern analysis retained','chart_history_count':0,'chart_history_status':'NOT PUBLISHED — raw OHLCV is not redistributed in public repository','price_action_version':'v2.0-weekly-monthly-supply-demand-fib-elliott-gann-harmonic','market_regime':regime,'market_breadth':breadth,'demo':False,'config':CFG,'rows':rows,'errors':errors,'fo_bhavcopy_asof':None,'fo_bhavcopy_status':'NO DATA — free EOD tier has no OI','fo_bhavcopy_error':'OI/PCR/Futures positioning not provided by selected free data source','mwpl_pct':{},'nse_volume_gainers':[],'fii_dii':None,'economic_events':[],'corporate_events':{},'shareholding':{},'macro_news':[],'stock_news':{},'market_context':[],'sources':source_links(),'runtime_seconds':round(time.time()-start,1),'data_policy':'Derived signals and levels only; raw OHLCV candles are not published to public dashboard. Verify TejHQ terms and data freshness before live decisions.'}
     Path('data.json').write_text(json.dumps(payload,indent=2,default=str,ensure_ascii=False),encoding='utf-8')
     Path('EOD_Swing_Report_LATEST.json').write_text(json.dumps(payload,indent=2,default=str,ensure_ascii=False),encoding='utf-8')
     print(f"EOD scan complete: {len(histories)}/{len(symbols)} valid histories; {len(rows)} setups; breadth regime={regime}; OI=NO DATA; runtime={payload['runtime_seconds']}s")
