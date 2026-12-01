@@ -1,5 +1,5 @@
 {
-  "updated": "01 Dec 2026, 10:56 IST",
+  "updated": "01 Dec 2026, 12:23 IST",
   "scan_asof": "2026-11-30",
   "scanned": 151,
   "universe_count": 152,
@@ -265865,31 +265865,31 @@
   "fo_bhavcopy_error": null,
   "mwpl_pct": {},
   "nse_volume_gainers": [
-    "AARON",
     "AFCONS",
-    "AGARWALEYE",
+    "APEX",
     "BLEL",
     "CORONA",
+    "DREDGECORP",
     "ELGIRUBCO",
     "FOSECOIND",
     "GUJALKALI",
     "INDIGOPNTS",
+    "MAGADSUGAR",
     "MLKFOOD",
     "MTARTECH",
     "NIFTYADD",
     "POLYSPIN",
     "SAMBANDAM",
     "SFCTECH",
-    "SIMPLXREA",
+    "STCINDIA",
     "SUVIDHAA",
-    "TATACHEM",
     "TATAINVEST",
     "TEMPSENS",
     "TOP10ADD",
+    "TRANSCOR",
     "TVSELECT",
     "VASUPRADA",
-    "VELJAN",
-    "VESUVIUS"
+    "VELJAN"
   ],
   "fii_dii": [
     {
@@ -265916,7 +265916,7 @@
       "forecast": "",
       "previous": "",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -28.4
+      "hours_from_now": -29.8
     },
     {
       "time": "30 Nov 19:00 IST",
@@ -265926,7 +265926,7 @@
       "forecast": "-0.1%",
       "previous": "0.0%",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -15.9
+      "hours_from_now": -17.4
     },
     {
       "time": "01 Dec 13:45 IST",
@@ -265936,7 +265936,7 @@
       "forecast": "",
       "previous": "",
       "status": "UPCOMING",
-      "hours_from_now": 2.8
+      "hours_from_now": 1.4
     },
     {
       "time": "02 Dec 06:00 IST",
@@ -265946,7 +265946,7 @@
       "forecast": "0.5%",
       "previous": "0.4%",
       "status": "UPCOMING",
-      "hours_from_now": 19.1
+      "hours_from_now": 17.6
     },
     {
       "time": "02 Dec 13:00 IST",
@@ -265956,7 +265956,7 @@
       "forecast": "-0.2%",
       "previous": "0.2%",
       "status": "UPCOMING",
-      "hours_from_now": 26.1
+      "hours_from_now": 24.6
     },
     {
       "time": "04 Dec 19:00 IST",
@@ -265966,7 +265966,7 @@
       "forecast": "19.2K",
       "previous": "-4.7K",
       "status": "UPCOMING",
-      "hours_from_now": 80.1
+      "hours_from_now": 78.6
     },
     {
       "time": "04 Dec 19:00 IST",
@@ -265976,7 +265976,7 @@
       "forecast": "6.7%",
       "previous": "6.7%",
       "status": "UPCOMING",
-      "hours_from_now": 80.1
+      "hours_from_now": 78.6
     },
     {
       "time": "04 Dec 19:00 IST",
@@ -265986,7 +265986,7 @@
       "forecast": "0.3%",
       "previous": "0.4%",
       "status": "UPCOMING",
-      "hours_from_now": 80.1
+      "hours_from_now": 78.6
     },
     {
       "time": "04 Dec 19:00 IST",
@@ -265996,7 +265996,7 @@
       "forecast": "94K",
       "previous": "165K",
       "status": "UPCOMING",
-      "hours_from_now": 80.1
+      "hours_from_now": 78.6
     },
     {
       "time": "04 Dec 19:00 IST",
@@ -266006,7 +266006,7 @@
       "forecast": "4.1%",
       "previous": "4.1%",
       "status": "UPCOMING",
-      "hours_from_now": 80.1
+      "hours_from_now": 78.6
     }
   ],
   "corporate_events": {},
@@ -266041,35 +266041,35 @@
       "published": "Mon, 30 Nov 2026 10:22:59 GMT"
     },
     {
-      "title": "Why Markets Are Rising Today? Sensex Zooms 1,300 Points, Nifty Atop 25,950: Four Reasons - NDTV Profit",
-      "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxOdVU5SUpuM242dUN4U2NUOEV3bXdXVHMtN1BZSlp4YjJ3Z1RUY2YwWHdDMjhQYkFGalRGaWFXV2d2cDM0WWxiZUt2QTViN2RyU3dSNXJkM0dnSFdjTGg2cHNpUGNULVpDSXhaVktkNWlSM21Md2o3aHpjbjFHaGNFTlBNeFFJOWFMbmR0UTJVTE1POEllbHdVOUQtcHF6VVZEMFAxZUc5bnBoT2JzYWlrbUxCdkdRUzhPS0hvTWd4TkxLdlQ1dWZaR3Y2cDJtZlRFTEliejBvcDZKSGdtVWF5YkpRanhKdjJSN3hYS2FibFhTYm4tRFkxRjM1SFF3aEFMNWg1Ym0tT0RhZ2w3ZEpJSlhpWGFVV01POUVoUXBn0gGmAkFVX3lxTE5SRE9ReXhrQU5CVzNlQ0tDVXlMYTQ3S0d1bWhYQlVjYllFR0R1Q1l2WGtiNFRERWlFOUxiTHFnejNla0ZVclVmcW1fUC1VSDg5Tmd4TGNDNzlxeFVGNTdZeVJTNWh0aUtSUDZZdlR4RHhjWmVxRzQwRzN6aExRLXhzVk1VbE1sLThqa195NDd4bUFqNWtmRVA5MDMtUVY0Uk5jbGd6TVFuLXN6NXk3YlU1aVNSMXk3WU9jYmgyaFVRWkU5N3NJSHVLcTV1d3NWbTliemxiZnUtTDQ1c2lGRGg1STROT1hnVS1EUWtHWnBSUU1ldldTTVhoT0dLMExNQVozTnFXdV9CSEg0bnI0T2JxRDBtbFd5Nno5ZzhrSnctME5lQk1OZw?oc=5",
-      "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxOdVU5SUpuM242dUN4U2NUOEV3bXdXVHMtN1BZSlp4YjJ3Z1RUY2YwWHdDMjhQYkFGalRGaWFXV2d2cDM0WWxiZUt2QTViN2RyU3dSNXJkM0dnSFdjTGg2cHNpUGNULVpDSXhaVktkNWlSM21Md2o3aHpjbjFHaGNFTlBNeFFJOWFMbmR0UTJVTE1POEllbHdVOUQtcHF6VVZEMFAxZUc5bnBoT2JzYWlrbUxCdkdRUzhPS0hvTWd4TkxLdlQ1dWZaR3Y2cDJtZlRFTEliejBvcDZKSGdtVWF5YkpRanhKdjJSN3hYS2FibFhTYm4tRFkxRjM1SFF3aEFMNWg1Ym0tT0RhZ2w3ZEpJSlhpWGFVV01POUVoUXBn0gGmAkFVX3lxTE5SRE9ReXhrQU5CVzNlQ0tDVXlMYTQ3S0d1bWhYQlVjYllFR0R1Q1l2WGtiNFRERWlFOUxiTHFnejNla0ZVclVmcW1fUC1VSDg5Tmd4TGNDNzlxeFVGNTdZeVJTNWh0aUtSUDZZdlR4RHhjWmVxRzQwRzN6aExRLXhzVk1VbE1sLThqa195NDd4bUFqNWtmRVA5MDMtUVY0Uk5jbGd6TVFuLXN6NXk3YlU1aVNSMXk3WU9jYmgyaFVRWkU5N3NJSHVLcTV1d3NWbTliemxiZnUtTDQ1c2lGRGg1STROT1hnVS1EUWtHWnBSUU1ldldTTVhoT0dLMExNQVozTnFXdV9CSEg0bnI0T2JxRDBtbFd5Nno5ZzhrSnctME5lQk1OZw?oc=5",
-      "source": "NDTV Profit",
-      "published": "Mon, 30 Nov 2026 08:35:46 GMT"
-    },
-    {
       "title": "Stock Market Highlights: Nifty closes at highest level since January 6, turns positive for 2026 - CNBC TV18",
       "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQdEJySDM3aHdSYkl3TEtYMlpTbHBIcWRWQWE5M1BzYy1IY2pURUFCVmZ0Zjc4WFNxTHVEempqa2tRZWw1djhEVFpoSGtZTF95UXQ0cWpBWmk0UEJteUZpOS03Z0g4VTFkai1KRlFtazdzRmR4MkJVN3NBV2RDeW5aV2xYTmxGU1ZQRGQydWluTkkyNDdUWGlWNzJQM0Z3MnBMRGtfUHM2R1JZRmZWTEZNSXBIc19SYWd3MGc0YzBBSHhaeldkY0VpbFdKendFV0tnczJQOGFyVWVCOHRkZjd4YXN3R2NFSnpiZ2wxRW5SbV9ERVpCenFsMDJ6OHPSAYICQVVfeXFMTkJOSTRELUJ6MUVXRFFpbF9UTjlPUkx5UC00VThGV2ZpSWZzMm55R0JjdDZ2aGJqdlltSFdIX09BcWVwSk5xVk84cUV0VjlBckpCWGJZS21fR1pSUWNvM1lMWENzaEo2RDVDQ1pOREl6azRLT3JFUW9iU2Q0UHF6T1RDNm5ZVHptV3pEcWh5ZWszbDhmMzJvS3V1XzlQX2swRjVac2RObnF3MFVFb1plQkFPS0NNejF1TGVIU1ItQkY4YkdwR05YYkc2MzZNMlBuU2dxd2FkamdobmFVbVA0ZkYtb01Bb2RoMXkwWlk2R08zZnYwcUpMUDhINjhZRnloQ2ln?oc=5",
       "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQdEJySDM3aHdSYkl3TEtYMlpTbHBIcWRWQWE5M1BzYy1IY2pURUFCVmZ0Zjc4WFNxTHVEempqa2tRZWw1djhEVFpoSGtZTF95UXQ0cWpBWmk0UEJteUZpOS03Z0g4VTFkai1KRlFtazdzRmR4MkJVN3NBV2RDeW5aV2xYTmxGU1ZQRGQydWluTkkyNDdUWGlWNzJQM0Z3MnBMRGtfUHM2R1JZRmZWTEZNSXBIc19SYWd3MGc0YzBBSHhaeldkY0VpbFdKendFV0tnczJQOGFyVWVCOHRkZjd4YXN3R2NFSnpiZ2wxRW5SbV9ERVpCenFsMDJ6OHPSAYICQVVfeXFMTkJOSTRELUJ6MUVXRFFpbF9UTjlPUkx5UC00VThGV2ZpSWZzMm55R0JjdDZ2aGJqdlltSFdIX09BcWVwSk5xVk84cUV0VjlBckpCWGJZS21fR1pSUWNvM1lMWENzaEo2RDVDQ1pOREl6azRLT3JFUW9iU2Q0UHF6T1RDNm5ZVHptV3pEcWh5ZWszbDhmMzJvS3V1XzlQX2swRjVac2RObnF3MFVFb1plQkFPS0NNejF1TGVIU1ItQkY4YkdwR05YYkc2MzZNMlBuU2dxd2FkamdobmFVbVA0ZkYtb01Bb2RoMXkwWlk2R08zZnYwcUpMUDhINjhZRnloQ2ln?oc=5",
       "source": "CNBC TV18",
       "published": "Mon, 30 Nov 2026 10:14:35 GMT"
+    },
+    {
+      "title": "Stock Market Today Highlights: BSE Sensex jumps over 1600 points; Nifty50 tops 25,950 - The Times of India",
+      "link": "https://news.google.com/rss/articles/CBMitgJBVV95cUxQdkpKZy00ZkZPdGp2QWpwdFlwMS0tdU5VNlRUUVp6blliTkd0UVhtUXpmNkJzdnVsVWJoX1BzM09OWFVmdmk3b1VFV0dpMjNjZWxUcktQRmlGeXpXemRjdGMxX2NQbmNLRzVpaDJKLWVUMC1MSnBxUUVvU2o2SXg2cGZWWnQwNHdaZmxCeWZDWGYyY2VrSGowdmpLNmpoU0JQa3k1N1VxNWd4b0JBc2ZZeG9ZUE5ja2t0cHFuUFFVQjUxbi1EMUVKZG1PdDJhd3VROHQwX256UU1mWUZBLUtrbUs2WTBNb2ptRXhEaGdROEVRTjBSYTFtaWZJNWxFWVRYYzgxMVktYUdmYkE0VmVUa2tqOF9QZkZRc3FXWUVpVTFLbkxVU3lCTXNRRGM5eHpDejJxdTJR0gG7AkFVX3lxTE4ybUxYX0RDNGFPZ19feTRBeU9VdFRNaGRWU2FCV3NYN1JyR3JMS2RTUXdTSmh0S0RNUVpfSmNwdDdVdDhuMmRaa24xMmlRSml0ODdUUWczUHlGVlk2bzI3ak5xMGZITU1LOW50UHVueklxZXBRdGhWS2lTOVJTQ2hYcmFxWE5SR3dsYno2ZFV3eXE5UGFEeml5N2tIMWx6ZEpieWRjcmNqMUhpSWx3Z1FjTzdlOFFUbnpwa1B3NGxaMFlzbEZUaGdtcjhhTDA3NVF0eFBXdGxFVmRXeDNMeUJpTDZGcWRQb1Y3NzROX2RKUEtud2FTSllkcmQwaHhBQjFPWEU1ZmxMbVQ4ZWNCbWRUcUJWTzJYZG9COXFpRUp4azAxSEQ1U0tYWWZkM2lZMnJJTnFRUlcxdFlZZw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMitgJBVV95cUxQdkpKZy00ZkZPdGp2QWpwdFlwMS0tdU5VNlRUUVp6blliTkd0UVhtUXpmNkJzdnVsVWJoX1BzM09OWFVmdmk3b1VFV0dpMjNjZWxUcktQRmlGeXpXemRjdGMxX2NQbmNLRzVpaDJKLWVUMC1MSnBxUUVvU2o2SXg2cGZWWnQwNHdaZmxCeWZDWGYyY2VrSGowdmpLNmpoU0JQa3k1N1VxNWd4b0JBc2ZZeG9ZUE5ja2t0cHFuUFFVQjUxbi1EMUVKZG1PdDJhd3VROHQwX256UU1mWUZBLUtrbUs2WTBNb2ptRXhEaGdROEVRTjBSYTFtaWZJNWxFWVRYYzgxMVktYUdmYkE0VmVUa2tqOF9QZkZRc3FXWUVpVTFLbkxVU3lCTXNRRGM5eHpDejJxdTJR0gG7AkFVX3lxTE4ybUxYX0RDNGFPZ19feTRBeU9VdFRNaGRWU2FCV3NYN1JyR3JMS2RTUXdTSmh0S0RNUVpfSmNwdDdVdDhuMmRaa24xMmlRSml0ODdUUWczUHlGVlk2bzI3ak5xMGZITU1LOW50UHVueklxZXBRdGhWS2lTOVJTQ2hYcmFxWE5SR3dsYno2ZFV3eXE5UGFEeml5N2tIMWx6ZEpieWRjcmNqMUhpSWx3Z1FjTzdlOFFUbnpwa1B3NGxaMFlzbEZUaGdtcjhhTDA3NVF0eFBXdGxFVmRXeDNMeUJpTDZGcWRQb1Y3NzROX2RKUEtud2FTSllkcmQwaHhBQjFPWEU1ZmxMbVQ4ZWNCbWRUcUJWTzJYZG9COXFpRUp4azAxSEQ1U0tYWWZkM2lZMnJJTnFRUlcxdFlZZw?oc=5",
+      "source": "The Times of India",
+      "published": "Mon, 30 Nov 2026 10:53:04 GMT"
     }
   ],
   "stock_news": {
     "INFY": [
-      {
-        "title": "Infosys Limited (INFY.NS) Stock Price, News, Quote & History - Yahoo! Finance Canada",
-        "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1qSFdlY3hSZ25GUmxrZmtVMHdua1AxMGRoVzVyZjEwb2JxYzdWanBWQzA4dzhJVVVQYUFTbHlNdmEydXRNX2hCNDJDcmY4alI1VHFTWWpR?oc=5",
-        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1qSFdlY3hSZ25GUmxrZmtVMHdua1AxMGRoVzVyZjEwb2JxYzdWanBWQzA4dzhJVVVQYUFTbHlNdmEydXRNX2hCNDJDcmY4alI1VHFTWWpR?oc=5",
-        "source": "Yahoo! Finance Canada",
-        "published": "Mon, 30 Nov 2026 11:43:25 GMT"
-      },
       {
         "title": "INFY Futures – Live Price Quote, Chart, OI & Performance - Kotak Neo",
         "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOTnh3THgya25mUmV5Q085bGpIMzAtY2djZmY5TkhMVVZzSWF0VDROUkRXQmFsV0NiZFlFUF9TNmgyZ3ViWnVTcUx5dmdXZktNVHAzWTJBMkI5VWZvdUJYM3ptY1l3ZkpodlVBamk5SlUtSzBobHhGSFJFQVp5Q0s2ZGN3?oc=5",
         "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOTnh3THgya25mUmV5Q085bGpIMzAtY2djZmY5TkhMVVZzSWF0VDROUkRXQmFsV0NiZFlFUF9TNmgyZ3ViWnVTcUx5dmdXZktNVHAzWTJBMkI5VWZvdUJYM3ptY1l3ZkpodlVBamk5SlUtSzBobHhGSFJFQVp5Q0s2ZGN3?oc=5",
         "source": "Kotak Neo",
         "published": "Tue, 01 Dec 2026 02:10:45 GMT"
+      },
+      {
+        "title": "Infosys Limited (INFY.NS) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+        "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1qSFdlY3hSZ25GUmxrZmtVMHdua1AxMGRoVzVyZjEwb2JxYzdWanBWQzA4dzhJVVVQYUFTbHlNdmEydXRNX2hCNDJDcmY4alI1VHFTWWpR?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1qSFdlY3hSZ25GUmxrZmtVMHdua1AxMGRoVzVyZjEwb2JxYzdWanBWQzA4dzhJVVVQYUFTbHlNdmEydXRNX2hCNDJDcmY4alI1VHFTWWpR?oc=5",
+        "source": "Yahoo! Finance Canada",
+        "published": "Mon, 30 Nov 2026 11:43:25 GMT"
       },
       {
         "title": "Infosys (NSEI:INFY) Stock Forecast & Analyst Predictions - Simply Wall St",
@@ -266187,14 +266187,21 @@
         "published": "Tue, 24 Nov 2026 08:00:00 GMT"
       },
       {
-        "title": "JSW Energy Sells JSW Steel Shares for Rs 3,150 Cr - Rediff MoneyWiz",
-        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxONVBVVzhXMEx4TmIzVm5tYnJ0enI5VUtkMW5Lb2t3SEVjYlhFb0Y1cjByRDBGY2xTYlNScVNxRExxbE9mSlNYYm50R2loWjNPWE0yX2lnZVlEdFRRS3dNZ1ByWno3am9ETXFqMHhpYXM3UlpBSjJRRmJfZTRoYzdqRXdBem53aFVQb0xlUmdZUWhSN09aelFYYzJsZW5yV3EzQUlB0gGoAUFVX3lxTE9jdktDZTlPZTJZOFk3U1d5ekZwS2dCUGNVNlQ3TlcyeUd2VEFnUTJYaHZwRGZoUmt3czBJQXJzUkZua1pIMDN2LUhBbHlwbWYySFJPcV9uQllXbWRpQXNTT3N4STk3MkZxWThBWlo3c2dIMExLQnRLYndnM1VlS1VoNW44NWdLOGh4Q0tLbHFyVk5RdXVDQm5OMjJMVDZ1dWszdjd2a0IxRw?oc=5",
-        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxONVBVVzhXMEx4TmIzVm5tYnJ0enI5VUtkMW5Lb2t3SEVjYlhFb0Y1cjByRDBGY2xTYlNScVNxRExxbE9mSlNYYm50R2loWjNPWE0yX2lnZVlEdFRRS3dNZ1ByWno3am9ETXFqMHhpYXM3UlpBSjJRRmJfZTRoYzdqRXdBem53aFVQb0xlUmdZUWhSN09aelFYYzJsZW5yV3EzQUlB0gGoAUFVX3lxTE9jdktDZTlPZTJZOFk3U1d5ekZwS2dCUGNVNlQ3TlcyeUd2VEFnUTJYaHZwRGZoUmt3czBJQXJzUkZua1pIMDN2LUhBbHlwbWYySFJPcV9uQllXbWRpQXNTT3N4STk3MkZxWThBWlo3c2dIMExLQnRLYndnM1VlS1VoNW44NWdLOGh4Q0tLbHFyVk5RdXVDQm5OMjJMVDZ1dWszdjd2a0IxRw?oc=5",
-        "source": "Rediff MoneyWiz",
-        "published": "Mon, 18 May 2026 07:00:00 GMT"
+        "title": "JSW Steel JSWSTEEL Special Window Physical Securities Demat - Kalkine India",
+        "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTjdBRktYS1JwZmxRUmVBbWp1SE44X2xWOW1MLUR6X21XSldSaVRYN0p4VjZOSnViSU4xeWpQdURqMnhYNmhiUUxMekk3eTNlMWxONGdSRW5YS3pFWVlHem9IUTJkcko0eGFjZlJENU84WVJYamRQRTlUZVZkaGM2N1hrZk5Zem5VNmNDTFQ1MjhvTE53dTVDcEJET0NoLU9pU29ITkt1d2FCREhOb200SHNveE5iVzI0bDZMbVRUWmxGd1otTVRWeQ?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTjdBRktYS1JwZmxRUmVBbWp1SE44X2xWOW1MLUR6X21XSldSaVRYN0p4VjZOSnViSU4xeWpQdURqMnhYNmhiUUxMekk3eTNlMWxONGdSRW5YS3pFWVlHem9IUTJkcko0eGFjZlJENU84WVJYamRQRTlUZVZkaGM2N1hrZk5Zem5VNmNDTFQ1MjhvTE53dTVDcEJET0NoLU9pU29ITkt1d2FCREhOb200SHNveE5iVzI0bDZMbVRUWmxGd1otTVRWeQ?oc=5",
+        "source": "Kalkine India",
+        "published": "Fri, 27 Nov 2026 11:15:00 GMT"
       }
     ],
     "SUNPHARMA": [
+      {
+        "title": "SUNPHARMA Forecast — Price Target — Prediction for 2027 - TradingView",
+        "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1FQkc1b1A0bmV3UjVESElfdGw0LWJEM3hTTkdsUHkyZndidXYxVUFZOTJ2MEVnU2I0czNRVnVyaWRtUFJFdncyaUhmVFpzaHMwMmlPZ2RjeFhOZTY1LUFzcW51SjBvbGI5eS05QkZBNnN2THRhcHl5ZXk2c0U?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1FQkc1b1A0bmV3UjVESElfdGw0LWJEM3hTTkdsUHkyZndidXYxVUFZOTJ2MEVnU2I0czNRVnVyaWRtUFJFdncyaUhmVFpzaHMwMmlPZ2RjeFhOZTY1LUFzcW51SjBvbGI5eS05QkZBNnN2THRhcHl5ZXk2c0U?oc=5",
+        "source": "TradingView",
+        "published": "Thu, 25 Jun 2026 13:44:50 GMT"
+      },
       {
         "title": "Sun Pharmaceutical Industries (NSEI:SUNPHARMA) Stock Forecast & Analyst Predictions - Simply Wall St",
         "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPRWFJSkFuWEt6TUZRRXh5YnF3d3Nna2Y5c1pqY3NJQ0gtdzhaaS1ucFI4M2o0VjNiQWNmbU82WVdMelVtcW1JWHNjbmlpcHAyZUdJTTkyU0hPOXJrcnotMl9RV0h5bkpJMU9UOXZ3cU5vbU44VjQyQTVUZk5PV2d3V2g5TGtVMjl6eDdKcTJMWGwxR3R3QWlzTzh1TzZUWTc1b25yWkJEMkdGVk1PUGdMQzRmTQ?oc=5",
@@ -266203,18 +266210,11 @@
         "published": "Mon, 23 Nov 2026 08:00:00 GMT"
       },
       {
-        "title": "Sun Pharma gets NSE, BSE nod to reclassify Valia family as public shareholders - scanx.trade",
-        "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOdDdKSGk3Umd4NDczVWhOZzRMNkJ0UHA1czhzeWtBZ29TMnlZcnNYNngwd2NLZVlQaHAxVGM1cU1ac190NnhaQ2JfdkV0dUwzbnloeVg3OHFQeXYtVmMzWW4xTk1GZE5YSkFIeXpWQkZYN0MtaDNJQ19rbHBFQ0huX3hKaWpMU3V2Uk9zZGtYckVDQ3Nqd2c0SnNVQ3d3Sm9GM0pJLUhYdk1sSFlVYmZlcmx4Q1BwRmtLRmNmWHpkUlhiaFZuRzFrVlMxd3VPdmc?oc=5",
-        "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOdDdKSGk3Umd4NDczVWhOZzRMNkJ0UHA1czhzeWtBZ29TMnlZcnNYNngwd2NLZVlQaHAxVGM1cU1ac190NnhaQ2JfdkV0dUwzbnloeVg3OHFQeXYtVmMzWW4xTk1GZE5YSkFIeXpWQkZYN0MtaDNJQ19rbHBFQ0huX3hKaWpMU3V2Uk9zZGtYckVDQ3Nqd2c0SnNVQ3d3Sm9GM0pJLUhYdk1sSFlVYmZlcmx4Q1BwRmtLRmNmWHpkUlhiaFZuRzFrVlMxd3VPdmc?oc=5",
-        "source": "scanx.trade",
-        "published": "Thu, 06 Aug 2026 07:00:00 GMT"
-      },
-      {
-        "title": "Top stocks to watch today: SBI, NSE, ITC, Sun Pharma, IDBI Bank shares in focus on Tuesday, 3 Nov | Full list - TradingView",
-        "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOb2Z6OVlScDlseG5vUmtjQUpBdlh2OXVyVk5lYmtkUm0wLXlYYXhwb3RpVFFoWVBxVkNIWTQ0TExPcENvcmJ2YnJUbmxCZGwxdXA3TzBrTmVNOVlzWUMxcF95aFFnU25CbmVjUTdRN0owOUpGZW0zWGFFY2NSaTJxZ09YUFFKYnBVX3ZkZGxsUThQdGdzMXZhd2c4RHBQeGZ3S0wtTjZLUkdpNy0tX1B2TWpPMDdRLWo4VFJza2NlcUs3YVQ3S24wX2w2TURUVEo5UkpFeGV4bUg4MWttQXNtWW9mblVoTGVfWjRLV25CQQ?oc=5",
-        "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOb2Z6OVlScDlseG5vUmtjQUpBdlh2OXVyVk5lYmtkUm0wLXlYYXhwb3RpVFFoWVBxVkNIWTQ0TExPcENvcmJ2YnJUbmxCZGwxdXA3TzBrTmVNOVlzWUMxcF95aFFnU25CbmVjUTdRN0owOUpGZW0zWGFFY2NSaTJxZ09YUFFKYnBVX3ZkZGxsUThQdGdzMXZhd2c4RHBQeGZ3S0wtTjZLUkdpNy0tX1B2TWpPMDdRLWo4VFJza2NlcUs3YVQ3S24wX2w2TURUVEo5UkpFeGV4bUg4MWttQXNtWW9mblVoTGVfWjRLV25CQQ?oc=5",
-        "source": "TradingView",
-        "published": "Mon, 02 Nov 2026 08:00:00 GMT"
+        "title": "Sun Pharma, TVS Motor, Nestle, Divis among 11 BSE 500 stocks at new highs - Business Standard",
+        "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOcS1UanpXUTlqMjJsOUVZQlA2dHAzTlBFcFNaQjlTZmdkNXN4aUlhTHAzM2hyWlRKaGFvZ2NmMXdOQkh1N21qYlphaFQ0NDV1Qmg1QnVILXZzLW5HaHZsaVctdEMxa09Pd3VFTThpU1JHcmxMTzdkMDdaOTBwRFdybnZhLUdHVEFIc1pkd2FtX1VWZzZOTzlkRF90S2t2ME9LSE4zQU5HXzRqUjBPeGVNZERpU1haazljbEI3V05KN29Zb1VxYkVGSmVraDhtbFlSWlZN0gHYAUFVX3lxTFAtZXZST1RxemIwQ284QUc4aXhjQk9FWC1mWEZOcEJGVTBYMjBNa1NNMkxxSEdBd3pzRE9JdUxNT2pibjRoakhUQm9TanBrdHZvSVVudUJGMGlHY052enIwbVVFeVlKeG10bU1DU0lRaGNoZk9FQ0puZDFfdTU0SHlFd0RKRFdiWW4tSkJnWjJUenAwN0pULXJSRE9EU0RHWWoyX1VGN21hWmRlQ21HOEVRbXNjUDFHU01IaFNMaENWY3EwenRINElCd3d4R3VqSWpLY1pqZVQ0eA?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOcS1UanpXUTlqMjJsOUVZQlA2dHAzTlBFcFNaQjlTZmdkNXN4aUlhTHAzM2hyWlRKaGFvZ2NmMXdOQkh1N21qYlphaFQ0NDV1Qmg1QnVILXZzLW5HaHZsaVctdEMxa09Pd3VFTThpU1JHcmxMTzdkMDdaOTBwRFdybnZhLUdHVEFIc1pkd2FtX1VWZzZOTzlkRF90S2t2ME9LSE4zQU5HXzRqUjBPeGVNZERpU1haazljbEI3V05KN29Zb1VxYkVGSmVraDhtbFlSWlZN0gHYAUFVX3lxTFAtZXZST1RxemIwQ284QUc4aXhjQk9FWC1mWEZOcEJGVTBYMjBNa1NNMkxxSEdBd3pzRE9JdUxNT2pibjRoakhUQm9TanBrdHZvSVVudUJGMGlHY052enIwbVVFeVlKeG10bU1DU0lRaGNoZk9FQ0puZDFfdTU0SHlFd0RKRFdiWW4tSkJnWjJUenAwN0pULXJSRE9EU0RHWWoyX1VGN21hWmRlQ21HOEVRbXNjUDFHU01IaFNMaENWY3EwenRINElCd3d4R3VqSWpLY1pqZVQ0eA?oc=5",
+        "source": "Business Standard",
+        "published": "Thu, 30 Jul 2026 07:00:00 GMT"
       }
     ],
     "POWERGRID": [
@@ -266226,18 +266226,18 @@
         "published": "Fri, 27 Nov 2026 08:00:00 GMT"
       },
       {
-        "title": "Power Grid Corporation of India Share Price Today Live NSE/BSE Graph & Chart - Kotak Neo",
-        "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOeGRwMFNsNVk2Uk9YMHdMTC1jOG82RE5oUEl5OXBVa05KLXlRcGdscmR5US1KSnBSWVZZUkFZNHk0QmNnS0dZMWE2M3VKQ1Y4VnlBU3ZsUHdsa0lHUmdBcHZ0LVRwc25tOU5LbF9XTlk4MU9mZ0hSWmtkRnFJTWRsb1dR?oc=5",
-        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOeGRwMFNsNVk2Uk9YMHdMTC1jOG82RE5oUEl5OXBVa05KLXlRcGdscmR5US1KSnBSWVZZUkFZNHk0QmNnS0dZMWE2M3VKQ1Y4VnlBU3ZsUHdsa0lHUmdBcHZ0LVRwc25tOU5LbF9XTlk4MU9mZ0hSWmtkRnFJTWRsb1dR?oc=5",
-        "source": "Kotak Neo",
-        "published": "Sat, 17 Jan 2026 15:23:55 GMT"
-      },
-      {
         "title": "Power Grid Corporation of India (NSEI:POWERGRID) Stock Forecast & Analyst Predictions - Simply Wall St",
         "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTDNHOVFOeFI5REk3VEh4dENiVmZQTVAzYjRWd3Uwd3ZUWkd2MTVYNnZPUERwWEphYWJXYlBUaXBCZTFRRVZJbkFmRjFaSmdmeEdZSzE0bVk2Y0ZzLW1QUWNoNkhuSGRIU1Z4cW1ZbjQwNzFEVEdnaWozU2NGUkFQRXhSVm5YelBoNnNCcDlFTXQ5T243VTZZVFdNejZLUi1iT0ZV?oc=5",
         "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTDNHOVFOeFI5REk3VEh4dENiVmZQTVAzYjRWd3Uwd3ZUWkd2MTVYNnZPUERwWEphYWJXYlBUaXBCZTFRRVZJbkFmRjFaSmdmeEdZSzE0bVk2Y0ZzLW1QUWNoNkhuSGRIU1Z4cW1ZbjQwNzFEVEdnaWozU2NGUkFQRXhSVm5YelBoNnNCcDlFTXQ5T243VTZZVFdNejZLUi1iT0ZV?oc=5",
         "source": "Simply Wall St",
         "published": "Fri, 20 Nov 2026 08:00:00 GMT"
+      },
+      {
+        "title": "Power Grid Corporation of India Share Price Today Live NSE/BSE Graph & Chart - Kotak Neo",
+        "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOeGRwMFNsNVk2Uk9YMHdMTC1jOG82RE5oUEl5OXBVa05KLXlRcGdscmR5US1KSnBSWVZZUkFZNHk0QmNnS0dZMWE2M3VKQ1Y4VnlBU3ZsUHdsa0lHUmdBcHZ0LVRwc25tOU5LbF9XTlk4MU9mZ0hSWmtkRnFJTWRsb1dR?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOeGRwMFNsNVk2Uk9YMHdMTC1jOG82RE5oUEl5OXBVa05KLXlRcGdscmR5US1KSnBSWVZZUkFZNHk0QmNnS0dZMWE2M3VKQ1Y4VnlBU3ZsUHdsa0lHUmdBcHZ0LVRwc25tOU5LbF9XTlk4MU9mZ0hSWmtkRnFJTWRsb1dR?oc=5",
+        "source": "Kotak Neo",
+        "published": "Sat, 17 Jan 2026 15:23:55 GMT"
       }
     ],
     "LT": [
@@ -266249,18 +266249,18 @@
         "published": "Thu, 25 Jun 2026 11:47:46 GMT"
       },
       {
+        "title": "L&T Share Price Fall 6.54% To ₹3,998.60 As Middle East Tensions Intensify Despite Major Order Wins - HDFC Sky",
+        "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9rSzVWNUMtSU02TkNXdi1XdkZzVU1kUnpvbFNFcEM3QWpLUnpjVFZCSG9RTjdGMDI4N3BfNERCOW5sWVBMSUhIVXVDdTMyb1lHN0F5aHdEZlZiS09ZSUc2N3ZRX2Q4U1BwZGIxQi04NEVUX00xSjI5SFlqSQ?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9rSzVWNUMtSU02TkNXdi1XdkZzVU1kUnpvbFNFcEM3QWpLUnpjVFZCSG9RTjdGMDI4N3BfNERCOW5sWVBMSUhIVXVDdTMyb1lHN0F5aHdEZlZiS09ZSUc2N3ZRX2Q4U1BwZGIxQi04NEVUX00xSjI5SFlqSQ?oc=5",
+        "source": "HDFC Sky",
+        "published": "Mon, 02 Mar 2026 08:00:00 GMT"
+      },
+      {
         "title": "Why You Might Be Interested In Larsen & Toubro Limited (NSE:LT) For Its Upcoming Dividend - Simply Wall St",
         "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOXzgyVEx6OUVOQl84dlpTTDZUQjJwQU1zck4yZjctR0I2YlFQV1AxYzl3OW5HTmpJNVRSLU5iMkFGaWxqMFFZTkE3UTFaOXA2Y3lfeHVXZ29hTkRBeTQwakFBYWF2Y0gxNE04RXU3QVlnT0FITmNqdkRFQ2dMb2NWME5PZ0ZzdWRfTUg3WXdGY0NTTmtqcHp5cVcxb2hnQURRakhaZmZXb3ZiVFdZV0R3Nlh2TFRwZFBTdmRkYnI2c0dXSjdIVklKVmhlUkh5a2R4UDVXRzVB0gHbAUFVX3lxTFBqdTRRdUdIQnlBRW9NNndmZnN0cUV2dzd3MzNBbEQ1V1FQc0lPd29udnpLbHNyT0NOOEE5M2RyZEZYckVnejZnTjgxT1NSTWh2UElncnQzaHFrT0lTRTl6dFEtWVFUbkRrUkM2cnBabnJHRXZyVWw3Qlc1eVZ3c251ajRYVHlCcW5mcEZwa1N4YkZycGFNaTF0WnFpZVkzc2JqM3pwYWdncS16Y3d3Q3l5SXpQWllaZ2IyN0t5RTFCeWVDa3FlSm9la3pIWVVsWEROTWZwcTZ5VnBTTQ?oc=5",
         "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOXzgyVEx6OUVOQl84dlpTTDZUQjJwQU1zck4yZjctR0I2YlFQV1AxYzl3OW5HTmpJNVRSLU5iMkFGaWxqMFFZTkE3UTFaOXA2Y3lfeHVXZ29hTkRBeTQwakFBYWF2Y0gxNE04RXU3QVlnT0FITmNqdkRFQ2dMb2NWME5PZ0ZzdWRfTUg3WXdGY0NTTmtqcHp5cVcxb2hnQURRakhaZmZXb3ZiVFdZV0R3Nlh2TFRwZFBTdmRkYnI2c0dXSjdIVklKVmhlUkh5a2R4UDVXRzVB0gHbAUFVX3lxTFBqdTRRdUdIQnlBRW9NNndmZnN0cUV2dzd3MzNBbEQ1V1FQc0lPd29udnpLbHNyT0NOOEE5M2RyZEZYckVnejZnTjgxT1NSTWh2UElncnQzaHFrT0lTRTl6dFEtWVFUbkRrUkM2cnBabnJHRXZyVWw3Qlc1eVZ3c251ajRYVHlCcW5mcEZwa1N4YkZycGFNaTF0WnFpZVkzc2JqM3pwYWdncS16Y3d3Q3l5SXpQWllaZ2IyN0t5RTFCeWVDa3FlSm9la3pIWVVsWEROTWZwcTZ5VnBTTQ?oc=5",
         "source": "Simply Wall St",
         "published": "Mon, 18 May 2026 07:00:00 GMT"
-      },
-      {
-        "title": "If EPS Growth Is Important To You, Larsen & Toubro (NSE:LT) Presents An Opportunity - Simply Wall St",
-        "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQd2hFN3VWbktFUUJoMEEwbkNyYkkxUU0yaEk2OV91cjNJcDBYOFR5ak8tbUo3dzZFektmaFhLRFk1YnNnd2FsVDJHQTdtMTY2eHQ3QTVaQ2hzMktrSVF0NjZWSkQ0a3ZTNkV0d3B0MHdhdGV1cHE0emNmVElCWFNvYXdfRDZMU1dnOGtCeE5ReF9mSHcxQndHN2J6a3BsckxDdmRiS2NKZkJnemlDVVhIQ05kd0J1Q0NPc1NlRURsbkVnQ2JzWUc1RWhDTTBRMnNEYXdrLTlPYzTSAd4BQVVfeXFMTUl2VmRWbVN3UUNVLUVkLXkzN2RsNElXNG9JV0RXdjlTeTR1dEV6NWU1OWRmN1cxeTFfZEpqcWoxcXg5eVJid0FzaU5EamFnLVhwcHhiRUtwNTZyLTJ0NUVZQ1Y2aXAzUXhycFY1LUM5cjBxZ3NSbzFuVmMzd28yWXctVVp0SkNvZ3hMd05uXy1QMExBbGZ1aTB1b1lCYmlGMTZ1SjV0TklyWlhDWmRseExLWkhOdVJDQlhCdk93RDFYbV9BdUVLQ1JXUTcwekxkLUJ1Y1FTWTdOb29PdkdR?oc=5",
-        "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQd2hFN3VWbktFUUJoMEEwbkNyYkkxUU0yaEk2OV91cjNJcDBYOFR5ak8tbUo3dzZFektmaFhLRFk1YnNnd2FsVDJHQTdtMTY2eHQ3QTVaQ2hzMktrSVF0NjZWSkQ0a3ZTNkV0d3B0MHdhdGV1cHE0emNmVElCWFNvYXdfRDZMU1dnOGtCeE5ReF9mSHcxQndHN2J6a3BsckxDdmRiS2NKZkJnemlDVVhIQ05kd0J1Q0NPc1NlRURsbkVnQ2JzWUc1RWhDTTBRMnNEYXdrLTlPYzTSAd4BQVVfeXFMTUl2VmRWbVN3UUNVLUVkLXkzN2RsNElXNG9JV0RXdjlTeTR1dEV6NWU1OWRmN1cxeTFfZEpqcWoxcXg5eVJid0FzaU5EamFnLVhwcHhiRUtwNTZyLTJ0NUVZQ1Y2aXAzUXhycFY1LUM5cjBxZ3NSbzFuVmMzd28yWXctVVp0SkNvZ3hMd05uXy1QMExBbGZ1aTB1b1lCYmlGMTZ1SjV0TklyWlhDWmRseExLWkhOdVJDQlhCdk93RDFYbV9BdUVLQ1JXUTcwekxkLUJ1Y1FTWTdOb29PdkdR?oc=5",
-        "source": "Simply Wall St",
-        "published": "Mon, 31 Aug 2026 07:00:00 GMT"
       }
     ],
     "BHARTIARTL": [
@@ -266292,7 +266292,7 @@
         "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE14U2I2TUt3bmZGekZ5VXZvNkliTmx0YzZNYVNfWjJuaU41OF9OcjVBaEltdUxaMlNlMl8zMm1QQmUwOS1jMDJHMTFDNHV1SUREWTV6TjVERW83VWR4Z3AyQld5T1N4VkR3cVBZ?oc=5",
         "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE14U2I2TUt3bmZGekZ5VXZvNkliTmx0YzZNYVNfWjJuaU41OF9OcjVBaEltdUxaMlNlMl8zMm1QQmUwOS1jMDJHMTFDNHV1SUREWTV6TjVERW83VWR4Z3AyQld5T1N4VkR3cVBZ?oc=5",
         "source": "Upstox",
-        "published": "Mon, 30 Nov 2026 13:53:55 GMT"
+        "published": "Mon, 30 Nov 2026 15:50:20 GMT"
       },
       {
         "title": "Asian Paints (NSEI:ASIANPAINT) Stock Forecast & Analyst Predictions - Simply Wall St",
@@ -266302,11 +266302,11 @@
         "published": "Thu, 26 Nov 2026 08:00:00 GMT"
       },
       {
-        "title": "ASIANPAINT Forecast — Price Target — Prediction for 2027 - TradingView",
-        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1PUkV5ak0wNURXY2YxWU5jNVFRQnFFeHM3dHV6MzMxMzdFZHBiNDBSZGtlQ1JUMHpVVGdjaWd1YXh1eXlaLWFzWUp0R2p5VDVmWUZ0T01saDlFa01icnEyVnpXdkJ1QkJpVHNBVDN0VEtLNmZHRlRxNWczQ3pOdw?oc=5",
-        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1PUkV5ak0wNURXY2YxWU5jNVFRQnFFeHM3dHV6MzMxMzdFZHBiNDBSZGtlQ1JUMHpVVGdjaWd1YXh1eXlaLWFzWUp0R2p5VDVmWUZ0T01saDlFa01icnEyVnpXdkJ1QkJpVHNBVDN0VEtLNmZHRlRxNWczQ3pOdw?oc=5",
-        "source": "TradingView",
-        "published": "Thu, 25 Jun 2026 13:24:12 GMT"
+        "title": "Asian Paints Share Price Falls 28% With a 12 Month Target - Univest",
+        "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMXZQMGloaGx4aDdzVDhvdVloV0lrVFoxT25XRTNyQ1cwY3g0RGhraDR5TGJEM1MyQS0wcFplNkFkTkxLeVZYM2YzNGRxZ0Y0X2ktc25fUF92WFBYMmRieUdUQ0RlTk9jLUN0czAxT3dRdm9WUTZLWXoyTjU3OWVnQUJXMnBVcTJMeWM5M2p4U050dw?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMXZQMGloaGx4aDdzVDhvdVloV0lrVFoxT25XRTNyQ1cwY3g0RGhraDR5TGJEM1MyQS0wcFplNkFkTkxLeVZYM2YzNGRxZ0Y0X2ktc25fUF92WFBYMmRieUdUQ0RlTk9jLUN0czAxT3dRdm9WUTZLWXoyTjU3OWVnQUJXMnBVcTJMeWM5M2p4U050dw?oc=5",
+        "source": "Univest",
+        "published": "Fri, 27 Nov 2026 08:00:00 GMT"
       }
     ],
     "FEDERALBNK": [
@@ -266338,22 +266338,22 @@
     {
       "symbol": "^NSEI",
       "name": "NIFTY 50",
-      "close": 25915.85,
-      "change_pct": -0.9,
+      "close": 25997.3,
+      "change_pct": -0.59,
       "date": "2026-12-01"
     },
     {
       "symbol": "^NSEBANK",
       "name": "BANK NIFTY",
-      "close": 64129.45,
-      "change_pct": -1.02,
+      "close": 64546.7,
+      "change_pct": -0.37,
       "date": "2026-12-01"
     },
     {
       "symbol": "^INDIAVIX",
       "name": "India VIX",
-      "close": 16.06,
-      "change_pct": -0.6,
+      "close": 15.64,
+      "change_pct": -3.23,
       "date": "2026-12-01"
     }
   ],
@@ -266361,22 +266361,22 @@
     {
       "symbol": "^NSEI",
       "name": "NIFTY 50",
-      "close": 25915.85,
-      "change_pct": -0.9,
+      "close": 25997.3,
+      "change_pct": -0.59,
       "date": "2026-12-01"
     },
     {
       "symbol": "^NSEBANK",
       "name": "BANK NIFTY",
-      "close": 64129.45,
-      "change_pct": -1.02,
+      "close": 64546.7,
+      "change_pct": -0.37,
       "date": "2026-12-01"
     },
     {
       "symbol": "^INDIAVIX",
       "name": "India VIX",
-      "close": 16.06,
-      "change_pct": -0.6,
+      "close": 15.64,
+      "change_pct": -3.23,
       "date": "2026-12-01"
     },
     {
@@ -266396,29 +266396,29 @@
     {
       "symbol": "CL=F",
       "name": "Crude oil WTI",
-      "close": 83.68,
-      "change_pct": 1.55,
+      "close": 84.06,
+      "change_pct": 2.01,
       "date": "2026-12-01"
     },
     {
       "symbol": "BZ=F",
       "name": "Brent",
-      "close": 89.26,
-      "change_pct": -6.69,
+      "close": 89.78,
+      "change_pct": -6.15,
       "date": "2026-12-01"
     },
     {
       "symbol": "GC=F",
       "name": "Gold",
-      "close": 3660.8,
-      "change_pct": -0.14,
+      "close": 3664.3,
+      "change_pct": -0.04,
       "date": "2026-12-01"
     },
     {
       "symbol": "DX-Y.NYB",
       "name": "US Dollar index",
-      "close": 104.38,
-      "change_pct": -0.01,
+      "close": 104.39,
+      "change_pct": -0.0,
       "date": "2026-12-01"
     },
     {
@@ -266431,8 +266431,8 @@
     {
       "symbol": "INR=X",
       "name": "USD/INR",
-      "close": 91.9,
-      "change_pct": -1.17,
+      "close": 92.02,
+      "change_pct": -1.04,
       "date": "2026-12-01"
     }
   ],
@@ -266440,50 +266440,50 @@
     {
       "symbol": "^CNXIT",
       "name": "IT",
-      "close": 32970.8,
-      "change_pct": -1.41,
+      "close": 33001.55,
+      "change_pct": -1.32,
       "date": "2026-12-01"
     },
     {
       "symbol": "^CNXAUTO",
       "name": "Auto",
-      "close": 28648.05,
-      "change_pct": -0.32,
+      "close": 28369.05,
+      "change_pct": -1.29,
       "date": "2026-12-01"
     },
     {
       "symbol": "^CNXPHARMA",
       "name": "Pharma",
-      "close": 29558.8,
-      "change_pct": -0.52,
+      "close": 29528.9,
+      "change_pct": -0.62,
       "date": "2026-12-01"
     },
     {
       "symbol": "^CNXMETAL",
       "name": "Metal",
-      "close": 11958.9,
-      "change_pct": -0.26,
+      "close": 11980.65,
+      "change_pct": -0.08,
       "date": "2026-12-01"
     },
     {
       "symbol": "^CNXENERGY",
       "name": "Energy",
-      "close": 37383.05,
-      "change_pct": -0.35,
+      "close": 37499.1,
+      "change_pct": -0.04,
       "date": "2026-12-01"
     },
     {
       "symbol": "^CNXFMCG",
       "name": "FMCG",
-      "close": 49529.5,
-      "change_pct": -0.21,
+      "close": 49625.4,
+      "change_pct": -0.01,
       "date": "2026-12-01"
     },
     {
       "symbol": "^CNXINFRA",
       "name": "Infra",
-      "close": 9596.8,
-      "change_pct": -0.89,
+      "close": 9610.8,
+      "change_pct": -0.75,
       "date": "2026-12-01"
     }
   ],
@@ -266509,6 +266509,6 @@
       "role": "High-impact economic events"
     }
   ],
-  "runtime_seconds": 103.0,
+  "runtime_seconds": 93.7,
   "data_policy": "Yahoo Finance data is free and may be delayed or wrong; verify prices in your broker before any decision."
 }
