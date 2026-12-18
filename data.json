@@ -1,5 +1,5 @@
 {
-  "updated": "18 Dec 2026, 09:35 IST",
+  "updated": "18 Dec 2026, 10:52 IST",
   "scan_asof": "2026-12-17",
   "scanned": 151,
   "universe_count": 152,
@@ -152206,30 +152206,30 @@
   "mwpl_pct": {},
   "nse_volume_gainers": [
     "ACE",
-    "AGL",
-    "ASAL",
-    "BSE",
-    "CCCL",
-    "CONSUMAXIS",
     "DHRUV",
     "EASTWEST",
-    "FACT",
+    "GLFL",
+    "GRAPHITE",
+    "HDFCBSE500",
+    "HTEL",
     "INDOKEM",
     "ITDC",
-    "JNPR",
     "KRSNAA",
-    "MADRASFERT",
+    "MANAKALUCO",
     "MANAKSIA",
-    "MSCIADD",
     "NARMADA",
     "NFL",
-    "NIF100IETF",
-    "NIRAJISPAT",
     "OCCLLTD",
+    "PREMIERENE",
+    "PSPPROJECT",
     "RCF",
+    "RHETAN",
     "TATACAP",
     "UNICHEMLAB",
-    "VOLTAMP"
+    "WAAREEENER",
+    "WAAREEINDO",
+    "WORTHPERI",
+    "ZOTA"
   ],
   "fii_dii": [
     {
@@ -152256,7 +152256,7 @@
       "forecast": "4.6%",
       "previous": "4.6%",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -69.1
+      "hours_from_now": -70.4
     },
     {
       "time": "15 Dec 19:00 IST",
@@ -152266,7 +152266,7 @@
       "forecast": "0.2%",
       "previous": "0.3%",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -62.6
+      "hours_from_now": -63.9
     },
     {
       "time": "15 Dec 19:00 IST",
@@ -152276,7 +152276,7 @@
       "forecast": "-0.1%",
       "previous": "0.3%",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -62.6
+      "hours_from_now": -63.9
     },
     {
       "time": "16 Dec 12:30 IST",
@@ -152286,7 +152286,7 @@
       "forecast": "3.7%",
       "previous": "3.6%",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -45.1
+      "hours_from_now": -46.4
     },
     {
       "time": "16 Dec 19:00 IST",
@@ -152296,7 +152296,7 @@
       "forecast": "-0.1%",
       "previous": "0.6%",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -38.6
+      "hours_from_now": -39.9
     },
     {
       "time": "16 Dec 19:00 IST",
@@ -152306,7 +152306,7 @@
       "forecast": "0.0%",
       "previous": "0.2%",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -38.6
+      "hours_from_now": -39.9
     },
     {
       "time": "17 Dec 03:15 IST",
@@ -152316,7 +152316,7 @@
       "forecast": "0.5%",
       "previous": "0.2%",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -30.3
+      "hours_from_now": -31.6
     },
     {
       "time": "17 Dec 06:00 IST",
@@ -152326,7 +152326,7 @@
       "forecast": "21.5K",
       "previous": "-43.5K",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -27.6
+      "hours_from_now": -28.9
     },
     {
       "time": "17 Dec 06:00 IST",
@@ -152336,7 +152336,7 @@
       "forecast": "4.9%",
       "previous": "4.9%",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -27.6
+      "hours_from_now": -28.9
     },
     {
       "time": "17 Dec 17:30 IST",
@@ -152346,7 +152346,7 @@
       "forecast": "",
       "previous": "",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -16.1
+      "hours_from_now": -17.4
     },
     {
       "time": "17 Dec 17:30 IST",
@@ -152356,7 +152356,7 @@
       "forecast": "5-0-4",
       "previous": "9-0-0",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -16.1
+      "hours_from_now": -17.4
     },
     {
       "time": "17 Dec 17:30 IST",
@@ -152366,7 +152366,7 @@
       "forecast": "4.25%",
       "previous": "4.00%",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -16.1
+      "hours_from_now": -17.4
     },
     {
       "time": "17 Dec 18:45 IST",
@@ -152376,7 +152376,7 @@
       "forecast": "2.90%",
       "previous": "2.65%",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -14.8
+      "hours_from_now": -16.1
     },
     {
       "time": "17 Dec 18:45 IST",
@@ -152386,7 +152386,7 @@
       "forecast": "",
       "previous": "",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -14.8
+      "hours_from_now": -16.1
     },
     {
       "time": "17 Dec 19:15 IST",
@@ -152396,7 +152396,7 @@
       "forecast": "",
       "previous": "",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -14.3
+      "hours_from_now": -15.6
     },
     {
       "time": "18 Dec 08:23 IST",
@@ -152406,7 +152406,7 @@
       "forecast": "<1.50%",
       "previous": "<1.25%",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -1.2
+      "hours_from_now": -2.5
     },
     {
       "time": "18 Dec 08:23 IST",
@@ -152416,7 +152416,7 @@
       "forecast": "",
       "previous": "",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -1.2
+      "hours_from_now": -2.5
     },
     {
       "time": "18 Dec 12:00 IST",
@@ -152426,7 +152426,7 @@
       "forecast": "",
       "previous": "",
       "status": "UPCOMING",
-      "hours_from_now": 2.4
+      "hours_from_now": 1.1
     }
   ],
   "corporate_events": {},
@@ -152438,6 +152438,13 @@
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPVE5xZ2ZLMmZFYWEwdGZOdndpa2pCa2piaklRRW5ONEt6NVRwQUUyWE9oOWRQVy11RG1UeGd3QklQUUpBOVIzeGoxV0xrUHF0UC1kdlpKWjBicW9qQ2Q5cmVJWXE2YWJhZ2VfcGp1V3R3d3pDNEF0QkR6dy1ONjUwMi0wYmZZTW94NUVwOVpuWnU4YUpMWVE1SU5iaU5oYndLT2szTUVqLWF6dmtPLWY3N1JrRzNGSW1IVUZ5RFVTZ3hnVl9Ecklz0gHOAUFVX3lxTE5sWEtsLXVsYTI4c2l1dE1STkJRQ0NvMzdLTXFrY3JHWXhlTUxrTzJRSVoxSEg2U2FEVUphVjNzVWZjeHl4S0lUTThKYWJpTkk1MXV5azNIUk5icUU2Z3hQcndFNGxJNVhISUhVa1hObXJuNFg3cGJuRk04NzNNT3g1Y3BnRzdxZ2RCMU93aDNFVWxZb1k0LU9zREowY3FuZkE0ZTE2Y3FuWVhPM2FRU1hBd09Pd1VCWFJycjZ3TUc4TUxPTUlVUzFFVEZsU1Z3?oc=5",
       "source": "BusinessLine",
       "published": "Thu, 17 Dec 2026 11:12:00 GMT"
+    },
+    {
+      "title": "Sensex Today | Stock Market LIVE Updates: Sensex recovers, Nifty back above 25,650; BSE, Sun Pharma, Tech Mahindra top gainers - Moneycontrol.com",
+      "link": "https://news.google.com/rss/articles/CBMirwJBVV95cUxQTEZLRmNDdnkzUVhRcFNnM0NxcG1vd0lkdlVDYm5udGZjX2dUWDI5aXRINjBVQUNSYkZjNThHZ2pHYUE3MkItWVBCT01RNGM0dmRWeEZ3VXJiNTQxOFZLcnRGU0VJTmdfNkJBbFZLWnVMTjBkM0F3a3F2NUM0UDYxeHMtQy1kTk1ERlh1QWVlOXAtbGtiZFA4X2NObmpoTldOUXBDZmRCdFFLM25tZnAxT3RoMWlwLWhNVmhWdHN4Q1VWLTVSeUYzUU5qakh0UEw5THJnMTdXZGE5dnhaeXdzYlVjdThBSnJMWURZd0hHTFZLRERZVjNyemNHQVROSXJ2ZVJBZXRncWVoSWpaVFZ6d3pmUUs4WUN2REliWktZUjdZVnR1Y1pfWGY0MFEwdlE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxQTEZLRmNDdnkzUVhRcFNnM0NxcG1vd0lkdlVDYm5udGZjX2dUWDI5aXRINjBVQUNSYkZjNThHZ2pHYUE3MkItWVBCT01RNGM0dmRWeEZ3VXJiNTQxOFZLcnRGU0VJTmdfNkJBbFZLWnVMTjBkM0F3a3F2NUM0UDYxeHMtQy1kTk1ERlh1QWVlOXAtbGtiZFA4X2NObmpoTldOUXBDZmRCdFFLM25tZnAxT3RoMWlwLWhNVmhWdHN4Q1VWLTVSeUYzUU5qakh0UEw5THJnMTdXZGE5dnhaeXdzYlVjdThBSnJMWURZd0hHTFZLRERZVjNyemNHQVROSXJ2ZVJBZXRncWVoSWpaVFZ6d3pmUUs4WUN2REliWktZUjdZVnR1Y1pfWGY0MFEwdlE?oc=5",
+      "source": "Moneycontrol.com",
+      "published": "Fri, 18 Dec 2026 05:12:41 GMT"
     },
     {
       "title": "Stock market outlook today, 18 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint",
@@ -152466,13 +152473,6 @@
       "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPVl9FUUhtbzFSNXYtQkUxX2hiajBqcWc1cGd3eU4ydlhkY1FvS1FZQVI3NXBoNVozUmttX3J1dkhGVVh1Ym9GRWg4aXRhcmVGLTZId1c0b01TalRSVHMtZXhnYkFXdUJGbzJrZDRPZHlzUDl4cWx3WVgwRFBBQllSMDVVZGdfay16ZUw1NWRlclR0N2tqSDFrZFg3b3BCd25tdkcweU9pY09Nc0o0aXhDZjlEamRpZHloT0xkRVVHNWNtd1I2eHpoUkRBb0o3ZWQwZHFKZkJnazdHaUg4YkZmWUl6c2p2M1RMTHltWjJvVWxINk5URXRuMGxTZEUtemtveW5DWXdGTXZjU1J1?oc=5",
       "source": "Livemint",
       "published": "Fri, 18 Dec 2026 02:27:19 GMT"
-    },
-    {
-      "title": "Stock Market Update 17 December 2026: Sensex Slumps Over 500 Pts; Nifty 50 Below 25,500 in Early Trading - Kotak Neo",
-      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOT21Eaml0anFWSnlBUVBwME5pZURrZGZ3LUpINVI0MkFPVEFNU0FHZG0yNHhnVHBOT3FvZEtsYjNCUVNxSjdhbmNoTVRQcHpTbm1rTGJXSjFqZWxkY0tFY1pGSzBLbDFuN3hmNXVMZlhpNHlWS3ZJNHRrcHUwVk9jYnlaR3RJdlBJVEpQZ3BRYTJmVnlYZlE4WVRJeDc2UlZOOVdQY3JRUXFFVnZNcDc1OWNTRzZLSjR0OW5SSW1YeWU0aXl4S1V3aVZNcGRJbm02cTN2Y2ZncnU2U1E?oc=5",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOT21Eaml0anFWSnlBUVBwME5pZURrZGZ3LUpINVI0MkFPVEFNU0FHZG0yNHhnVHBOT3FvZEtsYjNCUVNxSjdhbmNoTVRQcHpTbm1rTGJXSjFqZWxkY0tFY1pGSzBLbDFuN3hmNXVMZlhpNHlWS3ZJNHRrcHUwVk9jYnlaR3RJdlBJVEpQZ3BRYTJmVnlYZlE4WVRJeDc2UlZOOVdQY3JRUXFFVnZNcDc1OWNTRzZLSjR0OW5SSW1YeWU0aXl4S1V3aVZNcGRJbm02cTN2Y2ZncnU2U1E?oc=5",
-      "source": "Kotak Neo",
-      "published": "Thu, 17 Dec 2026 05:25:56 GMT"
     }
   ],
   "stock_news": {
@@ -152538,11 +152538,11 @@
         "published": "Thu, 25 Jun 2026 14:08:24 GMT"
       },
       {
-        "title": "INDUSINDBK Futures – Live Price Quote, Chart, OI & Performance - Kotak Neo",
-        "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOQVVmdmJSQjdzUFU5YUVCWmw3T1JkaDJiZzlCcUp5cWhTcTkybVpRODR6UmFlMXIzRjR5bEdSdzVNOGotRndpRThDOWFUUTF6V3FwRFRNNWNxYWpYWmVMRFFkNVEzSXEyT2VZeE4teEgtaURMelZMQlBNNE9aM1pzeFJRdjdVZXZwbi1wNnZKUTNDQnhWdWhHNw?oc=5",
-        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOQVVmdmJSQjdzUFU5YUVCWmw3T1JkaDJiZzlCcUp5cWhTcTkybVpRODR6UmFlMXIzRjR5bEdSdzVNOGotRndpRThDOWFUUTF6V3FwRFRNNWNxYWpYWmVMRFFkNVEzSXEyT2VZeE4teEgtaURMelZMQlBNNE9aM1pzeFJRdjdVZXZwbi1wNnZKUTNDQnhWdWhHNw?oc=5",
-        "source": "Kotak Neo",
-        "published": "Mon, 09 Nov 2026 12:58:29 GMT"
+        "title": "Nifty outlook: Buy the dips, says Angel One; likes IndusInd Bk, Zydus Life - Business Standard",
+        "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOd2l4bmw1OTk3bHlmbjJWakRwLXVUQ24tU2FBRjFZSzB1MjRpREREeXZjdVR5SldNS3RDM3NGc0I0MlkzRzhsRG15a05oYUZFZzhaMmpjTGp5UEhWOGhNdnNUTVkxWk5jcUlLRGo4RDkxMTZUVExsbGdJU09GbWVSbGFRdE0yVXVGRFRaVXZjajliWVloUllxbnRNRkhhMGpiNE53aUtHWTliR1BVX3VrXzdKbzRPSjZ1VmthYTZMOFEzbjFhRTNiMWV6UllBY00xMWdNY1V30gHbAUFVX3lxTE9qSmhXQWQ3Mk1peHRMOFl4eG45R2pSVE4wXzg3UXlfYlVaRko4cWR2el9QUDgxNllPVm9oWHVzbVhkdE5FaW9vcHFNWVVWV2dBNmhHRnpqbXZjT3d2ZGphYUZzRm5pc1BHaXQ5Vzc4YWJ3OWRyTjVMXzBqN2x4eXRBbHFqVERxWl9BWVA5RkhFWWZuSEJjR21SZFFScEVCOXpGLVJ6YjRGc3pSY3NxdXFadGlHVUtOTUtDbE1mdTdzYWRGS1pyczQ3dmVJMEdKVXppRUpiRUt6eU9kSQ?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOd2l4bmw1OTk3bHlmbjJWakRwLXVUQ24tU2FBRjFZSzB1MjRpREREeXZjdVR5SldNS3RDM3NGc0I0MlkzRzhsRG15a05oYUZFZzhaMmpjTGp5UEhWOGhNdnNUTVkxWk5jcUlLRGo4RDkxMTZUVExsbGdJU09GbWVSbGFRdE0yVXVGRFRaVXZjajliWVloUllxbnRNRkhhMGpiNE53aUtHWTliR1BVX3VrXzdKbzRPSjZ1VmthYTZMOFEzbjFhRTNiMWV6UllBY00xMWdNY1V30gHbAUFVX3lxTE9qSmhXQWQ3Mk1peHRMOFl4eG45R2pSVE4wXzg3UXlfYlVaRko4cWR2el9QUDgxNllPVm9oWHVzbVhkdE5FaW9vcHFNWVVWV2dBNmhHRnpqbXZjT3d2ZGphYUZzRm5pc1BHaXQ5Vzc4YWJ3OWRyTjVMXzBqN2x4eXRBbHFqVERxWl9BWVA5RkhFWWZuSEJjR21SZFFScEVCOXpGLVJ6YjRGc3pSY3NxdXFadGlHVUtOTUtDbE1mdTdzYWRGS1pyczQ3dmVJMEdKVXppRUpiRUt6eU9kSQ?oc=5",
+        "source": "Business Standard",
+        "published": "Mon, 06 Jul 2026 07:00:00 GMT"
       }
     ],
     "ITC": [
@@ -152593,6 +152593,13 @@
     ],
     "TATACONSUM": [
       {
+        "title": "Tata Consumer Products Limited (TATACONSUM.NS) stock price, news, quote and history - Yahoo Finance UK",
+        "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1ucUd0bXlONFk2dVR3ejNKaDUzRF9DNVQ1bXRiaGVFbGJya05xN2NTa0xtNHZSSlMtTkZBZUdrTFBVamJzaXgtc0pHSWRJRWM4aWx3Umw0dkZ0Vnl2dnc?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1ucUd0bXlONFk2dVR3ejNKaDUzRF9DNVQ1bXRiaGVFbGJya05xN2NTa0xtNHZSSlMtTkZBZUdrTFBVamJzaXgtc0pHSWRJRWM4aWx3Umw0dkZ0Vnl2dnc?oc=5",
+        "source": "Yahoo Finance UK",
+        "published": "Sun, 13 Dec 2026 22:57:19 GMT"
+      },
+      {
         "title": "Tata Consumer Products Ltd (TATACONSUM) Share Price Today, Live Chart and News - TechGraph",
         "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB5UUI0RTFRQXZfOFNfOEwxSjZ2OWxkR1F5aUl6YXhrVnJaZlp2dnhVb0VoVWVqZUVLWTZPMlFtSnFNZmJiQjBnSVZQUUxKZ3VrTUdtdjdIbG1iNVc2X0tKbFZ1T3M?oc=5",
         "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB5UUI0RTFRQXZfOFNfOEwxSjZ2OWxkR1F5aUl6YXhrVnJaZlp2dnhVb0VoVWVqZUVLWTZPMlFtSnFNZmJiQjBnSVZQUUxKZ3VrTUdtdjdIbG1iNVc2X0tKbFZ1T3M?oc=5",
@@ -152605,13 +152612,6 @@
         "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPT2NVXzd3eWdTVVIzWm85WE9tMThqeXJVQmZxWDU0N2kyR1F6ejh3NzM0RDlqeU1GcVdYM0dvS3paZFNPdjFRVE51bEVGblZsUEtXVTZxZnlBRklOTThGcWozMzQwWkluaHREZFczbm90WXpMTTBxRG9tSHYzci1hdmJvZldldy1yZWk4cjNMeVQwbVFEckZxQXdaX2d0OTRTdTV4TlZldG1zcXpQbTI1dXlCT1JVQ0hIWnFRS2VqRERZdmgwdUN3eEFsTXNKVGxiUFJYOVpYc3M5VmV1MVhaSC04YWZrdWFGX01HQ0hqamcwZTFmU3Jr0gH8AUFVX3lxTE1yTE13Q1JkUWRpdnpqSktYeGU1THVHZXoxclBZNGMzT3l5TGZfWUVESDRkOWRSUEQzRFh6azM1RTlROGVTTENHOV9TNGlhbFdXMks1U1NXdkZEQ0ltcUczTnNjZG1INmRESHRzUVdDUW9LdzBYU2dkVlNnRVd5Tk5GOUJ0djBnSGdlWVZlZU93RG45TXd6WTN5WmJweElpcFN0SndMSDN3VUFBX1o4NFI3UkRhemZ0S24xbFFnd3h3QzU0cGdBYVdVZ3NtaFRBTkNkT3F6UmRCLXF1Y19aQ1p3Q2c4OWROSXltTDJMa1lFNE5lX3Q1RUlUSGUxZQ?oc=5",
         "source": "Simply Wall St",
         "published": "Thu, 29 Oct 2026 07:00:00 GMT"
-      },
-      {
-        "title": "Q1 earnings review: What Nestle India and Tata Consumer results say about FMCG demand - Upstox",
-        "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOUlp3LUVqaWIyTV9mcERtelk3WDU5bnV4LWNoYkliejcxNmtTT3ZHb0U2bzBQeVBxOUFGRU5JTTRjSFQ2cVhjMDkxazhMZXljbE9yUEhzVG1LMHozSlo3anBXMWZfeG04OHFYbUQxaHBJZXVZNzAwS1d2LU5vU3REY3RWakpZazJsWDM5ODJsU3pwTklsR2dHOHdfTWdhWk1EVERoMTF3ck5zalRWN2ttWG9iQ0t1TjQwRHhEMWhVSzFZVlpXSmpvOHIxR0gtdnVFMlN6d1Q3QTZyV0liX2Z4MTlkUlJ4T3N2RVFn?oc=5",
-        "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOUlp3LUVqaWIyTV9mcERtelk3WDU5bnV4LWNoYkliejcxNmtTT3ZHb0U2bzBQeVBxOUFGRU5JTTRjSFQ2cVhjMDkxazhMZXljbE9yUEhzVG1LMHozSlo3anBXMWZfeG04OHFYbUQxaHBJZXVZNzAwS1d2LU5vU3REY3RWakpZazJsWDM5ODJsU3pwTklsR2dHOHdfTWdhWk1EVERoMTF3ck5zalRWN2ttWG9iQ0t1TjQwRHhEMWhVSzFZVlpXSmpvOHIxR0gtdnVFMlN6d1Q3QTZyV0liX2Z4MTlkUlJ4T3N2RVFn?oc=5",
-        "source": "Upstox",
-        "published": "Tue, 28 Jul 2026 07:00:00 GMT"
       }
     ],
     "DRREDDY": [
@@ -152758,22 +152758,22 @@
     {
       "symbol": "^NSEI",
       "name": "NIFTY 50",
-      "close": 25560.3,
-      "change_pct": -0.39,
+      "close": 25736.55,
+      "change_pct": 0.3,
       "date": "2026-12-18"
     },
     {
       "symbol": "^NSEBANK",
       "name": "BANK NIFTY",
-      "close": 63330.15,
-      "change_pct": -0.39,
+      "close": 63603.1,
+      "change_pct": 0.04,
       "date": "2026-12-18"
     },
     {
       "symbol": "^INDIAVIX",
       "name": "India VIX",
-      "close": 14.34,
-      "change_pct": -1.66,
+      "close": 13.88,
+      "change_pct": -4.8,
       "date": "2026-12-18"
     }
   ],
@@ -152781,22 +152781,22 @@
     {
       "symbol": "^NSEI",
       "name": "NIFTY 50",
-      "close": 25560.3,
-      "change_pct": -0.39,
+      "close": 25736.55,
+      "change_pct": 0.3,
       "date": "2026-12-18"
     },
     {
       "symbol": "^NSEBANK",
       "name": "BANK NIFTY",
-      "close": 63330.15,
-      "change_pct": -0.39,
+      "close": 63603.1,
+      "change_pct": 0.04,
       "date": "2026-12-18"
     },
     {
       "symbol": "^INDIAVIX",
       "name": "India VIX",
-      "close": 14.34,
-      "change_pct": -1.66,
+      "close": 13.88,
+      "change_pct": -4.8,
       "date": "2026-12-18"
     },
     {
@@ -152816,30 +152816,30 @@
     {
       "symbol": "CL=F",
       "name": "Crude oil WTI",
-      "close": 80.65,
-      "change_pct": 2.95,
-      "date": "2026-12-17"
+      "close": 80.51,
+      "change_pct": -1.23,
+      "date": "2026-12-18"
     },
     {
       "symbol": "BZ=F",
       "name": "Brent",
-      "close": 87.47,
-      "change_pct": 1.5,
-      "date": "2026-12-17"
+      "close": 87.35,
+      "change_pct": -2.58,
+      "date": "2026-12-18"
     },
     {
       "symbol": "GC=F",
       "name": "Gold",
-      "close": 3696.5,
-      "change_pct": 1.59,
-      "date": "2026-12-17"
+      "close": 3693.9,
+      "change_pct": -1.09,
+      "date": "2026-12-18"
     },
     {
       "symbol": "DX-Y.NYB",
       "name": "US Dollar index",
-      "close": 105.98,
-      "change_pct": -0.6,
-      "date": "2026-12-17"
+      "close": 105.96,
+      "change_pct": -0.09,
+      "date": "2026-12-18"
     },
     {
       "symbol": "^TNX",
@@ -152851,8 +152851,8 @@
     {
       "symbol": "INR=X",
       "name": "USD/INR",
-      "close": 92.3,
-      "change_pct": 0.22,
+      "close": 92.29,
+      "change_pct": 0.21,
       "date": "2026-12-18"
     }
   ],
@@ -152860,50 +152860,50 @@
     {
       "symbol": "^CNXIT",
       "name": "IT",
-      "close": 32379.5,
-      "change_pct": 0.38,
+      "close": 32481.75,
+      "change_pct": 0.69,
       "date": "2026-12-18"
     },
     {
       "symbol": "^CNXAUTO",
       "name": "Auto",
-      "close": 28302.5,
-      "change_pct": -0.83,
+      "close": 28432.45,
+      "change_pct": -0.38,
       "date": "2026-12-18"
     },
     {
       "symbol": "^CNXPHARMA",
       "name": "Pharma",
-      "close": 31261.6,
-      "change_pct": 1.47,
+      "close": 31403.3,
+      "change_pct": 1.93,
       "date": "2026-12-18"
     },
     {
       "symbol": "^CNXMETAL",
       "name": "Metal",
-      "close": 11629.8,
-      "change_pct": -0.15,
+      "close": 11652.95,
+      "change_pct": 0.05,
       "date": "2026-12-18"
     },
     {
       "symbol": "^CNXENERGY",
       "name": "Energy",
-      "close": 36380.85,
-      "change_pct": 0.58,
+      "close": 36526.4,
+      "change_pct": 0.98,
       "date": "2026-12-18"
     },
     {
       "symbol": "^CNXFMCG",
       "name": "FMCG",
-      "close": 48288.05,
-      "change_pct": -0.87,
+      "close": 48601.7,
+      "change_pct": -0.23,
       "date": "2026-12-18"
     },
     {
       "symbol": "^CNXINFRA",
       "name": "Infra",
-      "close": 9297.35,
-      "change_pct": -0.19,
+      "close": 9363.0,
+      "change_pct": 0.51,
       "date": "2026-12-18"
     }
   ],
@@ -152929,6 +152929,6 @@
       "role": "High-impact economic events"
     }
   ],
-  "runtime_seconds": 124.2,
+  "runtime_seconds": 89.3,
   "data_policy": "Yahoo Finance data is free and may be delayed or wrong; verify prices in your broker before any decision."
 }
