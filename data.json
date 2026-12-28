@@ -1,5 +1,5 @@
 {
-  "updated": "28 Dec 2026, 17:20 IST",
+  "updated": "28 Dec 2026, 19:11 IST",
   "scan_asof": "2026-12-28",
   "scanned": 151,
   "universe_count": 152,
@@ -205171,18 +205171,18 @@
   ],
   "fii_dii": [
     {
-      "buyValue": "14492.91",
+      "buyValue": "10670.94",
       "category": "DII",
-      "date": "24-Dec-2026",
-      "netValue": "2211.2",
-      "sellValue": "12281.71"
+      "date": "28-Dec-2026",
+      "netValue": "-441.85",
+      "sellValue": "11112.79"
     },
     {
-      "buyValue": "7177.25",
+      "buyValue": "7639.89",
       "category": "FII/FPI",
-      "date": "24-Dec-2026",
-      "netValue": "-1855.15",
-      "sellValue": "9032.4"
+      "date": "28-Dec-2026",
+      "netValue": "1297.94",
+      "sellValue": "6341.95"
     }
   ],
   "economic_events": [
@@ -205194,7 +205194,7 @@
       "forecast": "",
       "previous": "",
       "status": "UPCOMING",
-      "hours_from_now": 55.2
+      "hours_from_now": 53.3
     }
   ],
   "corporate_events": {
@@ -205306,29 +205306,7 @@
         "published": "Mon, 26 Oct 2026 07:00:00 GMT"
       }
     ],
-    "BAJFINANCE": [
-      {
-        "title": "Bajaj Finance Share Price - Live NSE: BAJFINANCE Stock Price & Chart - Upstox",
-        "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9uWDYwYU9rV1lTNktHU2ZCaFBmU3p2OWIxTjZJNWZ3dVpZU0F3bG1wTVQ1QzFta3RNbGlKam1rV3NPd0ZsUDVGMm9mX2JVZkUyZWRwckVSRWxTNmFzbzFJak5BRDY1VU1qblFtSQ?oc=5",
-        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9uWDYwYU9rV1lTNktHU2ZCaFBmU3p2OWIxTjZJNWZ3dVpZU0F3bG1wTVQ1QzFta3RNbGlKam1rV3NPd0ZsUDVGMm9mX2JVZkUyZWRwckVSRWxTNmFzbzFJak5BRDY1VU1qblFtSQ?oc=5",
-        "source": "Upstox",
-        "published": "Thu, 24 Dec 2026 08:00:00 GMT"
-      },
-      {
-        "title": "Bajaj Finance Share Price, Stock Price Today - NSE/BSE Live - NDTV Profit",
-        "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBQX0VCVFgxTDV6d2Z4NWFIWUtZRlRmQTZHN0ZRZjg5bVczTlN4R1VlaUtIcWZoV1RPaG4weEZVcXhNeWFaTFR0Q1dsLTZtdmRLSzM4OHF3eVdHRDd5U0RXbTZCMDV3N2NwdkExVXlpRGtaQko2ZWcwVXNB?oc=5",
-        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBQX0VCVFgxTDV6d2Z4NWFIWUtZRlRmQTZHN0ZRZjg5bVczTlN4R1VlaUtIcWZoV1RPaG4weEZVcXhNeWFaTFR0Q1dsLTZtdmRLSzM4OHF3eVdHRDd5U0RXbTZCMDV3N2NwdkExVXlpRGtaQko2ZWcwVXNB?oc=5",
-        "source": "NDTV Profit",
-        "published": "Wed, 23 Dec 2026 08:00:00 GMT"
-      },
-      {
-        "title": "Bajaj Finance Limited Market Cap – NSE:BAJFINANCE - TradingView",
-        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1NXzEyNUlUZlpBZTZyQ29YR0JqVWJjMGlDVG1SMFcxLU9XMkJsRXg2WDJOaXBlYVZ6Wmd0cmY3eHYtTW1sQkdlbDBid1dGeXpnZTlyRVI2X29IY0IzSG1iTlNwZ2kyYlU4OFlJR2hFRnA5ZXZnMjIwMnYxblRodw?oc=5",
-        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1NXzEyNUlUZlpBZTZyQ29YR0JqVWJjMGlDVG1SMFcxLU9XMkJsRXg2WDJOaXBlYVZ6Wmd0cmY3eHYtTW1sQkdlbDBid1dGeXpnZTlyRVI2X29IY0IzSG1iTlNwZ2kyYlU4OFlJR2hFRnA5ZXZnMjIwMnYxblRodw?oc=5",
-        "source": "TradingView",
-        "published": "Wed, 23 Dec 2026 00:15:40 GMT"
-      }
-    ],
+    "BAJFINANCE": [],
     "HDFCLIFE": [
       {
         "title": "HDFC Life Share Price Today, HDFC Life Stock Price Live NSE/BSE Updates - The Economic Times",
@@ -205354,13 +205332,6 @@
     ],
     "EICHERMOT": [
       {
-        "title": "Eicher Motors Share Price - Live NSE: EICHERMOT Stock Price & Chart - Upstox",
-        "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9pOTR6MUtLaU9iZ3l6QVAxNVpGYUdyaWI5TVFnRGVUQ1V4TVl5VGtsWklwV3JONHFqOW5fMlNsR2pEczQxaGVibnp0Z0xQYk9IeVVwNjBSQkc4YlNieFFLSktoR2Qwb2M?oc=5",
-        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9pOTR6MUtLaU9iZ3l6QVAxNVpGYUdyaWI5TVFnRGVUQ1V4TVl5VGtsWklwV3JONHFqOW5fMlNsR2pEczQxaGVibnp0Z0xQYk9IeVVwNjBSQkc4YlNieFFLSktoR2Qwb2M?oc=5",
-        "source": "Upstox",
-        "published": "Thu, 24 Dec 2026 08:00:00 GMT"
-      },
-      {
         "title": "EICHERMOT Share Price Today - Eicher Motors on NSE/BSE - scanx.trade",
         "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBhSWhtZGlqcEFienFqeDRkbmtMbjJqb29JM3c3RjRxV1FrakR3VE5ucVdVM2dWX2JsVFFUX2E4aFpZZzRzLW53WGVNNkNyTGJCMVIyWjBtTy0?oc=5",
         "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBhSWhtZGlqcEFienFqeDRkbmtMbjJqb29JM3c3RjRxV1FrakR3VE5ucVdVM2dWX2JsVFFUX2E4aFpZZzRzLW53WGVNNkNyTGJCMVIyWjBtTy0?oc=5",
@@ -205373,6 +205344,13 @@
         "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5zY2x4QkQ4T1R1d2xSNW53WUhVSmZaOXgxSHg0em1kSjRFMVdQSGpYc3J0Qng2WEpmeXFxTExjakFzMVM2cGpzd3ozSHd4MEp5d1FHSnR4ZnN0cWhNOHh6UjYxaFhLeFl3ZDd3YndjOVJpWnRaU2J4WHNveEQ?oc=5",
         "source": "CNBC TV18",
         "published": "Thu, 24 Dec 2026 10:20:00 GMT"
+      },
+      {
+        "title": "Eicher Motors Limited (EICHERMOT.NS) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+        "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5VeTZTWWhvY0VyRXlFNlFLcEcwZllfcDhMMjM0VkpEZmFYeGRRUkw4QXdUVE1vQ3FuVi1oNW5lUGxoeXFwQU04cnNkTXdQa3BYRnI3UlFWanJ6VmpQ?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5VeTZTWWhvY0VyRXlFNlFLcEcwZllfcDhMMjM0VkpEZmFYeGRRUkw4QXdUVE1vQ3FuVi1oNW5lUGxoeXFwQU04cnNkTXdQa3BYRnI3UlFWanJ6VmpQ?oc=5",
+        "source": "Yahoo! Finance Canada",
+        "published": "Thu, 24 Dec 2026 10:08:07 GMT"
       }
     ],
     "POWERGRID": [
@@ -205513,29 +205491,7 @@
         "published": "Wed, 23 Dec 2026 16:54:06 GMT"
       }
     ],
-    "MARICO": [
-      {
-        "title": "Marico Share Price - Upstox",
-        "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9lNWtHUUR0ZWM0TlNFVTVBaW1aSnZIeDBYUXY2OWY0TkRBQVRYaGpiaTFPR3dBZXd0ZW54NlhUX1R2VEVfODlUSVp3TU9HUWlxd1dkZHN1VVdFQXYwOVE3b001UQ?oc=5",
-        "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9lNWtHUUR0ZWM0TlNFVTVBaW1aSnZIeDBYUXY2OWY0TkRBQVRYaGpiaTFPR3dBZXd0ZW54NlhUX1R2VEVfODlUSVp3TU9HUWlxd1dkZHN1VVdFQXYwOVE3b001UQ?oc=5",
-        "source": "Upstox",
-        "published": "Thu, 24 Dec 2026 08:00:00 GMT"
-      },
-      {
-        "title": "Marico shares spurt 6% on robust Q2 earnings, positive revision in guidance - Business Standard",
-        "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQYmlzVlpvejVtUW9KOU1UdXdaWkU4NGk5b24xdzkzWmI4YXNiMVZSX1dvU2YtZzhsVUhyM0NTcWNXazlXNE1JbGlCdThZeUxBc291Ukd3aEhmZFZUeHlMUUpZdFpxd2dxbmNUWnhRT2paejhubVVCRVpwV09CRkhfNkdqaGFtejVkeDhDTHlZTkc3N0lfNk1QbGtQdndRSU9sNzJnaXdmc2NqR1VOcW9MaFY2WGM0a2pnYUhzNm01RW9mUEVyaXlwVmt4LWUtVUpBdENGaDVva9IB3AFBVV95cUxNVGVRYTM0WTZ3N1B6VjkwVWhwUDhQRFBOS0hab050c19vekVfdlVJbHcxN3RqNUhSRk1fX2NfZm5ibjQ4SV8xdmx3RVZiVExxbXhlUWJ3MFdKdmpHMXFZOW1ZNFZid0JPS3o1aTNoaXJac3RxM3pybGlZNDk2Qkp5bGVGcVAtUVNyRmtTZVFIZFRIUzdMcU9fVGRpMUFnNWM2Y19VNFNiNlo5czVDSUZPX1V3OXhBNndNT1JIZGV1U0FUR1FOLWEtWDFiN0lkZmJLSzBIWGNveUNnd0xa?oc=5",
-        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQYmlzVlpvejVtUW9KOU1UdXdaWkU4NGk5b24xdzkzWmI4YXNiMVZSX1dvU2YtZzhsVUhyM0NTcWNXazlXNE1JbGlCdThZeUxBc291Ukd3aEhmZFZUeHlMUUpZdFpxd2dxbmNUWnhRT2paejhubVVCRVpwV09CRkhfNkdqaGFtejVkeDhDTHlZTkc3N0lfNk1QbGtQdndRSU9sNzJnaXdmc2NqR1VOcW9MaFY2WGM0a2pnYUhzNm01RW9mUEVyaXlwVmt4LWUtVUpBdENGaDVva9IB3AFBVV95cUxNVGVRYTM0WTZ3N1B6VjkwVWhwUDhQRFBOS0hab050c19vekVfdlVJbHcxN3RqNUhSRk1fX2NfZm5ibjQ4SV8xdmx3RVZiVExxbXhlUWJ3MFdKdmpHMXFZOW1ZNFZid0JPS3o1aTNoaXJac3RxM3pybGlZNDk2Qkp5bGVGcVAtUVNyRmtTZVFIZFRIUzdMcU9fVGRpMUFnNWM2Y19VNFNiNlo5czVDSUZPX1V3OXhBNndNT1JIZGV1U0FUR1FOLWEtWDFiN0lkZmJLSzBIWGNveUNnd0xa?oc=5",
-        "source": "Business Standard",
-        "published": "Tue, 03 Nov 2026 08:00:00 GMT"
-      },
-      {
-        "title": "Marico - NSE among 5 stocks that hit 52-week highs and rallied up to 27% in a month - The Economic Times",
-        "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNamFHRHRad1RTbmI1QkZ3QXBDTmE1cVIxb2h3MS10czhJQUVoYl9QTDloNE5lclRlTTJERmdSSUZJSnpGLTVxUjVFY0lKalJidWpwcGdmbjNYdE9KOXZ1TTBqQ3cxQlFKNmNXMF9oSWZlbmdiZWdyVWhJZUJVaHd1c0ZFaEZhS0FkZUZoa1BvT2Rjdm5UN2hnTmN1eFo1UWwzaHB3dklaUkMycTJuc2Z6R29Ub2JxUDgzTndhc3M0Y3J1Vmw3VDBaWHk2QlF0MUxFdnBMa3hKaDExdDVKd25zRU45czluek0?oc=5",
-        "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNamFHRHRad1RTbmI1QkZ3QXBDTmE1cVIxb2h3MS10czhJQUVoYl9QTDloNE5lclRlTTJERmdSSUZJSnpGLTVxUjVFY0lKalJidWpwcGdmbjNYdE9KOXZ1TTBqQ3cxQlFKNmNXMF9oSWZlbmdiZWdyVWhJZUJVaHd1c0ZFaEZhS0FkZUZoa1BvT2Rjdm5UN2hnTmN1eFo1UWwzaHB3dklaUkMycTJuc2Z6R29Ub2JxUDgzTndhc3M0Y3J1Vmw3VDBaWHk2QlF0MUxFdnBMa3hKaDExdDVKd25zRU45czluek0?oc=5",
-        "source": "The Economic Times",
-        "published": "Thu, 17 Dec 2026 08:00:00 GMT"
-      }
-    ]
+    "MARICO": []
   },
   "market_context": [],
   "market_indices": [
@@ -205600,37 +205556,37 @@
     {
       "symbol": "CL=F",
       "name": "Crude oil WTI",
-      "close": 81.19,
-      "change_pct": 0.32,
+      "close": 81.02,
+      "change_pct": 0.11,
       "date": "2026-12-28"
     },
     {
       "symbol": "BZ=F",
       "name": "Brent",
-      "close": 88.65,
-      "change_pct": -2.37,
+      "close": 88.57,
+      "change_pct": -2.46,
       "date": "2026-12-28"
     },
     {
       "symbol": "GC=F",
       "name": "Gold",
-      "close": 3610.7,
-      "change_pct": -0.99,
+      "close": 3599.2,
+      "change_pct": -1.3,
       "date": "2026-12-28"
     },
     {
       "symbol": "DX-Y.NYB",
       "name": "US Dollar index",
-      "close": 106.39,
-      "change_pct": 0.31,
+      "close": 106.36,
+      "change_pct": 0.28,
       "date": "2026-12-28"
     },
     {
       "symbol": "^TNX",
       "name": "US 10Y yield",
-      "close": 5.03,
-      "change_pct": 0.0,
-      "date": "2026-12-24"
+      "close": 5.02,
+      "change_pct": -0.08,
+      "date": "2026-12-28"
     },
     {
       "symbol": "INR=X",
@@ -205713,6 +205669,6 @@
       "role": "High-impact economic events"
     }
   ],
-  "runtime_seconds": 105.7,
+  "runtime_seconds": 95.8,
   "data_policy": "Yahoo Finance data is free and may be delayed or wrong; verify prices in your broker before any decision."
 }
