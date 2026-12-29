@@ -1,5 +1,5 @@
 {
-  "updated": "29 Dec 2026, 16:47 IST",
+  "updated": "29 Dec 2026, 18:33 IST",
   "scan_asof": "2026-12-29",
   "scanned": 151,
   "universe_count": 152,
@@ -144830,7 +144830,7 @@
       "forecast": "",
       "previous": "",
       "status": "UPCOMING",
-      "hours_from_now": 31.7
+      "hours_from_now": 29.9
     }
   ],
   "corporate_events": {
@@ -145230,29 +145230,29 @@
     {
       "symbol": "CL=F",
       "name": "Crude oil WTI",
-      "close": 80.37,
-      "change_pct": 0.6,
+      "close": 79.89,
+      "change_pct": 0.0,
       "date": "2026-12-29"
     },
     {
       "symbol": "BZ=F",
       "name": "Brent",
-      "close": 88.49,
-      "change_pct": -1.84,
+      "close": 88.02,
+      "change_pct": -2.36,
       "date": "2026-12-29"
     },
     {
       "symbol": "GC=F",
       "name": "Gold",
-      "close": 3606.6,
-      "change_pct": 0.1,
+      "close": 3601.4,
+      "change_pct": -0.05,
       "date": "2026-12-29"
     },
     {
       "symbol": "DX-Y.NYB",
       "name": "US Dollar index",
-      "close": 106.35,
-      "change_pct": -0.04,
+      "close": 106.45,
+      "change_pct": 0.04,
       "date": "2026-12-29"
     },
     {
@@ -145343,6 +145343,6 @@
       "role": "High-impact economic events"
     }
   ],
-  "runtime_seconds": 80.6,
+  "runtime_seconds": 87.8,
   "data_policy": "Yahoo Finance data is free and may be delayed or wrong; verify prices in your broker before any decision."
 }
