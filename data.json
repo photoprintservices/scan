@@ -1,5 +1,5 @@
 {
-  "updated": "01 Jan 2027, 16:53 IST",
+  "updated": "01 Jan 2027, 18:41 IST",
   "scan_asof": "2027-01-01",
   "scanned": 151,
   "universe_count": 152,
@@ -106648,18 +106648,18 @@
   ],
   "fii_dii": [
     {
-      "buyValue": "14878.33",
+      "buyValue": "9280.52",
       "category": "DII",
-      "date": "31-Dec-2026",
-      "netValue": "1282.5",
-      "sellValue": "13595.83"
+      "date": "01-Jan-2027",
+      "netValue": "-1215.61",
+      "sellValue": "10496.13"
     },
     {
-      "buyValue": "8812.41",
+      "buyValue": "1312.25",
       "category": "FII/FPI",
-      "date": "31-Dec-2026",
-      "netValue": "1492.62",
-      "sellValue": "7319.79"
+      "date": "01-Jan-2027",
+      "netValue": "-683.65",
+      "sellValue": "1995.9"
     }
   ],
   "economic_events": [
@@ -106671,7 +106671,7 @@
       "forecast": "",
       "previous": "",
       "status": "PAST — ACTUAL NOT UPDATED",
-      "hours_from_now": -40.4
+      "hours_from_now": -42.2
     }
   ],
   "corporate_events": {
@@ -106682,11 +106682,11 @@
   "shareholding": {},
   "macro_news": [
     {
-      "title": "Sensex today | Stock Market Live Updates: Sensex, Nifty erase early losses as auto stocks gain - BusinessLine",
+      "title": "Sensex today | Stock Market Live Updates: Markets end first trading session of 2027 on bearish note - BusinessLine",
       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNZW5WV1JSYjBtTnhReU1YZVJwOUFTQWlScHM2WEhuWEhIeTNRckp1VzRXU1pFZExfZFNMYmI2Y1pDUWNPeWlBc3BMUzJnbThxd01IeGxCU0UtZTZCWGVtamEydlB0d3dZaFJEWHBNQVJzVFFBX01iLVFNMS1HR2FxcjhIZWxHYml1SlRnN1QzQ3ItZ3FDamhpSl9fUTdWcGdyTkFHUkZxUWJBQ3hCUnpINFduSGtqUW5oTG9EeGFKdG1MeVo4TTc4?oc=5",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNZW5WV1JSYjBtTnhReU1YZVJwOUFTQWlScHM2WEhuWEhIeTNRckp1VzRXU1pFZExfZFNMYmI2Y1pDUWNPeWlBc3BMUzJnbThxd01IeGxCU0UtZTZCWGVtamEydlB0d3dZaFJEWHBNQVJzVFFBX01iLVFNMS1HR2FxcjhIZWxHYml1SlRnN1QzQ3ItZ3FDamhpSl9fUTdWcGdyTkFHUkZxUWJBQ3hCUnpINFduSGtqUW5oTG9EeGFKdG1MeVo4TTc4?oc=5",
       "source": "BusinessLine",
-      "published": "Fri, 01 Jan 2027 08:06:13 GMT"
+      "published": "Fri, 01 Jan 2027 09:42:30 GMT"
     },
     {
       "title": "Sensex Today | Stock Market Highlights: Sensex ends 100 pts lower, Nifty near 25,300; PSU banks, oil & gas drag; FMCG, auto gain - Moneycontrol.com",
@@ -106750,6 +106750,13 @@
     ],
     "BAJFINANCE": [
       {
+        "title": "BAJFINANCE Share Price Today - Bajaj Finance on NSE/BSE - scanx.trade",
+        "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBydE9MN3JhbGpZdWhUeDdiOXZZYk1pLTFCbzQwdzZOanJhZmNWbVdQMW1DNm1OSktIVDNFUWwzalBXQTRHdUw1UDBnaUZUaUpUUjlNQnljRnA?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBydE9MN3JhbGpZdWhUeDdiOXZZYk1pLTFCbzQwdzZOanJhZmNWbVdQMW1DNm1OSktIVDNFUWwzalBXQTRHdUw1UDBnaUZUaUpUUjlNQnljRnA?oc=5",
+        "source": "scanx.trade",
+        "published": "Wed, 30 Dec 2026 09:08:12 GMT"
+      },
+      {
         "title": "Bajaj Finance Share Price - Live NSE: BAJFINANCE Stock Price & Chart - Upstox",
         "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9uWDYwYU9rV1lTNktHU2ZCaFBmU3p2OWIxTjZJNWZ3dVpZU0F3bG1wTVQ1QzFta3RNbGlKam1rV3NPd0ZsUDVGMm9mX2JVZkUyZWRwckVSRWxTNmFzbzFJak5BRDY1VU1qblFtSQ?oc=5",
         "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9uWDYwYU9rV1lTNktHU2ZCaFBmU3p2OWIxTjZJNWZ3dVpZU0F3bG1wTVQ1QzFta3RNbGlKam1rV3NPd0ZsUDVGMm9mX2JVZkUyZWRwckVSRWxTNmFzbzFJak5BRDY1VU1qblFtSQ?oc=5",
@@ -106762,13 +106769,6 @@
         "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBQX0VCVFgxTDV6d2Z4NWFIWUtZRlRmQTZHN0ZRZjg5bVczTlN4R1VlaUtIcWZoV1RPaG4weEZVcXhNeWFaTFR0Q1dsLTZtdmRLSzM4OHF3eVdHRDd5U0RXbTZCMDV3N2NwdkExVXlpRGtaQko2ZWcwVXNB?oc=5",
         "source": "NDTV Profit",
         "published": "Wed, 23 Dec 2026 08:00:00 GMT"
-      },
-      {
-        "title": "Bajaj Finance Stock Analysis: Market Value, Balance Sheet and RSI - Kalkine India",
-        "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQbFBUNXNrSV9zdFh0Y1pmRTF1M0ZzYXhzd0V0dG9FbmFoSFVuSWNxQ0hfa2tia0tBWkYzSm5OTFFORDVIX3hIX2JfQzNsU1lGUnhYTTFkXzI3ZW1IWlJpY0pFNjlsTExNX1BRcUxESFg0QURUdVB0djlDOUR0OW9lZzJITUF4dVFCb0Z3S1VkR0E2Q3gyS0c2dVpLaFZITDMzLU9kSWsyU0pSdk1keTdqaFktejd3MHVFSFJtbzRFVWpGR2tEenBWTFcwa09BMk5zazZYeW9GaGo5aGpzX0l6UURGd01LTGlzdmNxd3pPNU9hejJpbFlsQmdxUWtLMXlCcVQ2ag?oc=5",
-        "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQbFBUNXNrSV9zdFh0Y1pmRTF1M0ZzYXhzd0V0dG9FbmFoSFVuSWNxQ0hfa2tia0tBWkYzSm5OTFFORDVIX3hIX2JfQzNsU1lGUnhYTTFkXzI3ZW1IWlJpY0pFNjlsTExNX1BRcUxESFg0QURUdVB0djlDOUR0OW9lZzJITUF4dVFCb0Z3S1VkR0E2Q3gyS0c2dVpLaFZITDMzLU9kSWsyU0pSdk1keTdqaFktejd3MHVFSFJtbzRFVWpGR2tEenBWTFcwa09BMk5zazZYeW9GaGo5aGpzX0l6UURGd01LTGlzdmNxd3pPNU9hejJpbFlsQmdxUWtLMXlCcVQ2ag?oc=5",
-        "source": "Kalkine India",
-        "published": "Thu, 31 Dec 2026 05:20:00 GMT"
       }
     ],
     "EICHERMOT": [
@@ -106842,6 +106842,13 @@
     ],
     "RBLBANK": [
       {
+        "title": "RBL Bank Ltd. Market Cap – NSE:RBLBANK - TradingView",
+        "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5xdnZLRGNsOVgzLVplenlNdHo3WG5pejhCanBKWVlmbXhvM1RvZDJSVzJTZDJFVTRxdUpZMzdjQkkzOEkwS09UQ3k1UUpkZWZ0alc5YzlNQU01R2hkUm5RWVlSNUhaVTl3RHc2MmFvNGR6bklfNXRRTURn?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5xdnZLRGNsOVgzLVplenlNdHo3WG5pejhCanBKWVlmbXhvM1RvZDJSVzJTZDJFVTRxdUpZMzdjQkkzOEkwS09UQ3k1UUpkZWZ0alc5YzlNQU01R2hkUm5RWVlSNUhaVTl3RHc2MmFvNGR6bklfNXRRTURn?oc=5",
+        "source": "TradingView",
+        "published": "Fri, 25 Dec 2026 18:18:24 GMT"
+      },
+      {
         "title": "RBL Bank Share Price Rises 5% To 52-Week High After $3.4 Billion FCNR-B Deposit Inflow - Kotak Neo",
         "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVm9WTEQ4M0ZCNnZFUkhMaGVKYXkxZ2dSb0pyY3dRbEJ5c0VTcU5KOFpsUG1IZDZkSk9MNjd0ZENNeWZKWlZQVnFNLXctSWh6UlZzajBON09OWnJXcGxrLXF5RFlUR1lhc3NEM252RlBTU0lZeGxlWHduUjFqRHhKM0pHYW5HMU1Lb0pjMzNLLUUtaUpsanJMdTNKS3R3X01QcWV2aFZybmFlZi1D?oc=5",
         "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVm9WTEQ4M0ZCNnZFUkhMaGVKYXkxZ2dSb0pyY3dRbEJ5c0VTcU5KOFpsUG1IZDZkSk9MNjd0ZENNeWZKWlZQVnFNLXctSWh6UlZzajBON09OWnJXcGxrLXF5RFlUR1lhc3NEM252RlBTU0lZeGxlWHduUjFqRHhKM0pHYW5HMU1Lb0pjMzNLLUUtaUpsanJMdTNKS3R3X01QcWV2aFZybmFlZi1D?oc=5",
@@ -106853,13 +106860,6 @@
         "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOZVJJWUFUR3hLYUYwa2pCY0FfWXRNZ2NGU3M3Sk9jcU02TmdEWDIyZGxPZXZTdFFUQmMySk9IVkpRY3N1QnliZUhHVjRuSkNhZUtIdjRUT0dRVm9ZTG1BbmxoWTVaa2tmS2VUUjFKVHJKbklfVjhReUxPWEpaN0dYYldPOXVzNVRjRmZvNG03LWpYVk5RUUZKakMxNlNpT2lrX1ZkeW8tU3NMTlF2NlRaYy02dHJFRTBZYlZ1QWhScldxQkstTDhwRzdRZWpUWE1pdUxUUUtJRjhsaTdxUUZqdTgwMGw5bm9zN2ZBOHpoU1RWWWZZS1NR?oc=5",
         "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOZVJJWUFUR3hLYUYwa2pCY0FfWXRNZ2NGU3M3Sk9jcU02TmdEWDIyZGxPZXZTdFFUQmMySk9IVkpRY3N1QnliZUhHVjRuSkNhZUtIdjRUT0dRVm9ZTG1BbmxoWTVaa2tmS2VUUjFKVHJKbklfVjhReUxPWEpaN0dYYldPOXVzNVRjRmZvNG03LWpYVk5RUUZKakMxNlNpT2lrX1ZkeW8tU3NMTlF2NlRaYy02dHJFRTBZYlZ1QWhScldxQkstTDhwRzdRZWpUWE1pdUxUUUtJRjhsaTdxUUZqdTgwMGw5bm9zN2ZBOHpoU1RWWWZZS1NR?oc=5",
         "source": "Upstox",
-        "published": "Tue, 13 Oct 2026 07:00:00 GMT"
-      },
-      {
-        "title": "RBL Bank stock plunges 9% despite nearly tripling Q2 profit; here's why brokerages remain cautious - Moneycontrol.com",
-        "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOQXFmYXBSeklvZkZIRktneEhCUUU3LTNTOC14Y2xuUXUyT3lvSW1aU01uNUw2Q0VEdFdhazFZdXNwVm90cnA5TnR4Skt2OVN5TS1XSGRDd0Z0aV9zQWF3YklKN1BUM1RXTEtrdW9HbnI0SFdicWx0NUZibFNuTDNzUTRvQlMwZG4ySzZuR0xlV2FoYmk4ekhFYTBZcmZ4ejdpWHRsaUFRZEUtNzNsX2h1cFJWUTNQZlpZVTF3N3h5QTV5ME94OVpMVzd2dGY3M1VOSUNRWGhpaU9LVEVOOWxCekMwU2NEV01OVndxU1VXYUlibDDSAfgBQVVfeXFMT05nWDFINmdMN3JRLUhjVFlEZjIyXzFqZG9HNXR3TFJwNExOcjYwTFNzUWVyWWNoZnFMNDZZcDF2ZE5yN2p0WDZOUnJhZ0ZhSGtGNkJHZXFlQWMtajc5M1ZuS0RTMzQtRU1lRFRkeXNvWXlpemFfenlnQWdTZllLMlY2R25UU0s4OVZnMTMxdjNzS2RNUjNQd1kydTQtdlpZQU5ndEo2MXhzV1g0NFJEei0xdkgzenFqbHNkUzZ5LXEzRG11WThRUEh6WGh1MkJKdFhVOWRtV3VWUk1ZSl9EaUpwTWIwaW4ydW90VHItNnBndnl5T3VxeEI?oc=5",
-        "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOQXFmYXBSeklvZkZIRktneEhCUUU3LTNTOC14Y2xuUXUyT3lvSW1aU01uNUw2Q0VEdFdhazFZdXNwVm90cnA5TnR4Skt2OVN5TS1XSGRDd0Z0aV9zQWF3YklKN1BUM1RXTEtrdW9HbnI0SFdicWx0NUZibFNuTDNzUTRvQlMwZG4ySzZuR0xlV2FoYmk4ekhFYTBZcmZ4ejdpWHRsaUFRZEUtNzNsX2h1cFJWUTNQZlpZVTF3N3h5QTV5ME94OVpMVzd2dGY3M1VOSUNRWGhpaU9LVEVOOWxCekMwU2NEV01OVndxU1VXYUlibDDSAfgBQVVfeXFMT05nWDFINmdMN3JRLUhjVFlEZjIyXzFqZG9HNXR3TFJwNExOcjYwTFNzUWVyWWNoZnFMNDZZcDF2ZE5yN2p0WDZOUnJhZ0ZhSGtGNkJHZXFlQWMtajc5M1ZuS0RTMzQtRU1lRFRkeXNvWXlpemFfenlnQWdTZllLMlY2R25UU0s4OVZnMTMxdjNzS2RNUjNQd1kydTQtdlpZQU5ndEo2MXhzV1g0NFJEei0xdkgzenFqbHNkUzZ5LXEzRG11WThRUEh6WGh1MkJKdFhVOWRtV3VWUk1ZSl9EaUpwTWIwaW4ydW90VHItNnBndnl5T3VxeEI?oc=5",
-        "source": "Moneycontrol.com",
         "published": "Tue, 13 Oct 2026 07:00:00 GMT"
       }
     ],
@@ -106925,11 +106925,11 @@
         "published": "Thu, 31 Dec 2026 05:20:00 GMT"
       },
       {
-        "title": "TVS Motor Share Price Ends Nearly 2% Higher After ₹500 Crore Investment Announcement in RCB Acquisition Deal - Kotak Neo",
-        "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPbE1lcXlrWFgxQWRRY3Z1WHVHYlRyRVgzaWtheExvYzk3TGh4MFRsMjk3V0hSSlk2b0h3QTRocU5tZHNXbmN0NUxjNnlsY0c0QjZjbzJRSVBSblFzU25zQ21QTGhHRjNPV09DSXNxcGZGN3RRQnItTzZOYXZ2ekVDQkE1Nmk5aW5aVnJWVnVhNHJVRUJHY0gwQndPTEJGc00ySkkwQXEwWFYyYncxOEpoVlpUcjAycDJJWS00UHZlNzlaWjdGcVlJakt3RGFKZUEyUVFLbGdtcmRvNU0yZlp4bjlyR3lMdWM?oc=5",
-        "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPbE1lcXlrWFgxQWRRY3Z1WHVHYlRyRVgzaWtheExvYzk3TGh4MFRsMjk3V0hSSlk2b0h3QTRocU5tZHNXbmN0NUxjNnlsY0c0QjZjbzJRSVBSblFzU25zQ21QTGhHRjNPV09DSXNxcGZGN3RRQnItTzZOYXZ2ekVDQkE1Nmk5aW5aVnJWVnVhNHJVRUJHY0gwQndPTEJGc00ySkkwQXEwWFYyYncxOEpoVlpUcjAycDJJWS00UHZlNzlaWjdGcVlJakt3RGFKZUEyUVFLbGdtcmRvNU0yZlp4bjlyR3lMdWM?oc=5",
-        "source": "Kotak Neo",
-        "published": "Tue, 15 Dec 2026 08:00:00 GMT"
+        "title": "TVS Motor shares gain 4% as June sales jump 47%; Q1 volumes hit record - Business Standard",
+        "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQNWN2UWZmajVDaXNacUtDZlBUY2hXV2E3NUpycHA2MVVORGRfVGNqWmoteU9rVnJYT1ZkcVZrSDlsbzRrQkVSMG5acGkzVFBnS2xPRjEwQ3JRam5HZ2FyTHMwTE43RFBpdWljcGdQZDNfY2lvQl9ySUFGY3lTYzRpREtTbk15SDdSak1jZklkNUpCTGt5dFZuWlpleEZiajYtVHJKWkY2eHFURVVjOGFMUVVOUGx4c0I1b3BBMV9fS2dqSmF5ZlllcUEzUFc0NGfSAdQBQVVfeXFMUHY4VkV1d19fMV91bG5XOFNzM1hVak5JZG9hLUo3ZzBDR0kzM1ZCd2lNdGpPNW1MN0JRLU8tN1hza0NMa0FRVU5UUmMxbkt2OEJFSW5JZWRvSUpjREtkWmIwdGljSDRQcHgyNzA4eGNxOVZPVVhaQW5vTE9GVjdVaUxkM3VzVXhYUGhnUEFJQ3BzcmFrTmJfUjg5VVpiQmVYdDYwUHJab0VWNHY0SFBKZjExZGZ0NS16NEM5NGNBNjVwVWlKaFh1a1dHS2toZmhCQ1JJTGU?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQNWN2UWZmajVDaXNacUtDZlBUY2hXV2E3NUpycHA2MVVORGRfVGNqWmoteU9rVnJYT1ZkcVZrSDlsbzRrQkVSMG5acGkzVFBnS2xPRjEwQ3JRam5HZ2FyTHMwTE43RFBpdWljcGdQZDNfY2lvQl9ySUFGY3lTYzRpREtTbk15SDdSak1jZklkNUpCTGt5dFZuWlpleEZiajYtVHJKWkY2eHFURVVjOGFMUVVOUGx4c0I1b3BBMV9fS2dqSmF5ZlllcUEzUFc0NGfSAdQBQVVfeXFMUHY4VkV1d19fMV91bG5XOFNzM1hVak5JZG9hLUo3ZzBDR0kzM1ZCd2lNdGpPNW1MN0JRLU8tN1hza0NMa0FRVU5UUmMxbkt2OEJFSW5JZWRvSUpjREtkWmIwdGljSDRQcHgyNzA4eGNxOVZPVVhaQW5vTE9GVjdVaUxkM3VzVXhYUGhnUEFJQ3BzcmFrTmJfUjg5VVpiQmVYdDYwUHJab0VWNHY0SFBKZjExZGZ0NS16NEM5NGNBNjVwVWlKaFh1a1dHS2toZmhCQ1JJTGU?oc=5",
+        "source": "Business Standard",
+        "published": "Thu, 02 Jul 2026 07:00:00 GMT"
       }
     ],
     "BOSCHLTD": [
@@ -107178,6 +107178,6 @@
       "role": "High-impact economic events"
     }
   ],
-  "runtime_seconds": 89.7,
+  "runtime_seconds": 77.1,
   "data_policy": "Yahoo Finance data is free and may be delayed or wrong; verify prices in your broker before any decision."
 }
